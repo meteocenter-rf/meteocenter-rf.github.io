@@ -1,8 +1,22 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru" class="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function() {
+      var t = null;
+      try { t = localStorage.getItem('meteo_theme_v2'); } catch(e) {}
+      if (t === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+      }
+    })();
+  </script>
   <title>Алматы — Погода сейчас, климатический архив ВМО #36870 и нормы | МетеоПортал</title>
   <meta name="description" content="Фактическая погода, опорная метеостанция ВМО #36870 (Алматы), климатические нормы 1991–2020 и архив погоды 1890–2026 в г. Алматы (Казахстан, Заилийский Алатау).">
   <link rel="canonical" href="https://meteocenter-rf.github.io/city/almaty.html">
@@ -17,20 +31,25 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
   
-  <!-- Tailwind CSS CDN -->
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            brand: { 500: '#38bdf8', 600: '#0284c7' }
+          fontFamily: {
+            sans: ['Onest', 'Inter', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           }
         }
       }
     };
   </script>
+  <link rel="stylesheet" href="../meteo-theme.css">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -63,137 +82,131 @@
     ]
   }
   </script>
-
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
-    .glass-card { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.06); }
-  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+<body class="min-h-screen flex flex-col antialiased">
 
   <!-- Header -->
-  <header class="glass sticky top-0 z-50 border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center space-x-2 text-sky-400 font-black tracking-wider uppercase text-sm hover:text-sky-300 transition">
-        <span>⚡ МЕТЕОПОРТАЛ</span>
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-2.5 shrink-0 hover:opacity-90 transition">
+        <div class="w-8 h-8 rounded-lg bg-[#006bb6] dark:bg-[#0284c7] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" aria-hidden="true">
+            <circle cx="9.5" cy="9.5" r="3.2" fill="#fbbf24"/>
+            <path d="M6.5 18.5h10.2a3.8 3.8 0 0 0 .5-7.55 5.2 5.2 0 0 0-9.95-1.45A3.5 3.5 0 0 0 6.5 18.5Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <span class="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white">МетеоПортал</span>
       </a>
-      <nav class="flex items-center space-x-3 text-xs font-medium">
-        <a href="../anomalies.html" class="text-slate-300 hover:text-white transition hidden sm:inline">Аномалии</a>
-        <a href="../snow.html" class="text-slate-300 hover:text-white transition hidden sm:inline">Снег</a>
-        <a href="../models.html" class="text-slate-300 hover:text-white transition hidden sm:inline">Модели</a>
-        <a href="../articles.html" class="text-slate-300 hover:text-white transition hidden sm:inline">Журнал</a>
-        <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">4K Терминал →</a>
+      <nav class="flex items-center gap-1 sm:gap-2 text-xs font-medium">
+        <a href="../anomalies.html" class="site-nav-link hidden sm:inline-flex">Аномалии</a>
+        <a href="../snow.html" class="site-nav-link hidden sm:inline-flex">Снег</a>
+        <a href="../models.html" class="site-nav-link hidden sm:inline-flex">Модели</a>
+        <a href="../articles.html" class="site-nav-link hidden sm:inline-flex">Журнал</a>
+        <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B" class="btn-primary">Полный прогноз →</a>
       </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full space-y-6">
+  <main class="flex-grow max-w-6xl mx-auto px-4 py-6 sm:py-8 w-full space-y-5">
 
     <!-- Breadcrumbs -->
-    <nav class="flex items-center space-x-2 text-xs text-slate-400">
-      <a href="../index.html" class="hover:text-sky-400 transition">Главная</a>
+    <nav class="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
+      <a href="../index.html" class="hover:text-sky-700 dark:hover:text-sky-400 transition">Главная</a>
       <span>/</span>
-      <a href="../index.html#catalog" class="hover:text-sky-400 transition">Метеостанции ВМО</a>
+      <a href="../index.html#catalog" class="hover:text-sky-700 dark:hover:text-sky-400 transition">Метеостанции ВМО</a>
       <span>/</span>
-      <span class="text-slate-200 font-medium">Алматы</span>
+      <span class="text-slate-900 dark:text-slate-200 font-medium">Алматы</span>
     </nav>
 
     <!-- Hero Card -->
-    <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
+    <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono mb-2">
-            <span>● МС ВМО #36870</span>
+          <div class="inline-flex items-center space-x-2 text-xs font-mono text-sky-700 dark:text-sky-400 mb-1.5">
+            <span>МС ВМО 36870</span>
             <span>·</span>
             <span>43.2400°N, 76.9100°E</span>
-            <span>·</span><span>ICAO: UAAA</span>
+            <span>·</span><span>ICAO UAAA</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Алматы</h1>
-          <p class="text-sm text-slate-400 mt-1">Казахстан, Заилийский Алатау</p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Алматы</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Казахстан, Заилийский Алатау</p>
         </div>
 
-        <div class="flex items-center space-x-3">
-          <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-black text-sm shadow-lg shadow-sky-500/20 transition flex items-center space-x-2">
-            <span>↗ Открыть 4K Терминал</span>
+        <div class="flex items-center">
+          <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B" class="btn-primary py-2.5 px-4 text-sm">
+            Открыть подробный прогноз →
           </a>
         </div>
       </div>
 
       <!-- Live Observation Widget (Client side Open-Meteo) -->
-      <div id="live-obs-box" class="p-5 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+      <div id="live-obs-box" class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center space-x-4">
-          <div id="live-temp" class="text-4xl font-black font-mono text-sky-400">--°C</div>
+          <div id="live-temp" class="text-4xl font-bold weather-num font-mono text-slate-900 dark:text-white">--°C</div>
           <div>
-            <div id="live-desc" class="text-sm font-bold text-white">Загрузка данных...</div>
-            <div class="text-xs text-slate-400">Фактические параметры метеостанции</div>
+            <div id="live-desc" class="text-sm font-semibold text-slate-900 dark:text-white">Загрузка данных...</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Текущие показатели погоды</div>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300">
-          <div class="p-2 rounded bg-slate-800/60 border border-slate-700/50">
-            <span class="text-slate-400">Ветер:</span> <span id="live-wind" class="font-bold text-white">-- м/с</span>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-700 dark:text-slate-300">
+          <div class="px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-slate-500 dark:text-slate-400">Ветер:</span> <span id="live-wind" class="font-bold text-slate-900 dark:text-white">-- м/с</span>
           </div>
-          <div class="p-2 rounded bg-slate-800/60 border border-slate-700/50">
-            <span class="text-slate-400">Давление:</span> <span id="live-press" class="font-bold text-white">-- мм</span>
+          <div class="px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-slate-500 dark:text-slate-400">Давление:</span> <span id="live-press" class="font-bold text-slate-900 dark:text-white">-- мм</span>
           </div>
-          <div class="p-2 rounded bg-slate-800/60 border border-slate-700/50">
-            <span class="text-slate-400">Влажность:</span> <span id="live-hum" class="font-bold text-white">--%</span>
+          <div class="px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-slate-500 dark:text-slate-400">Влажность:</span> <span id="live-hum" class="font-bold text-slate-900 dark:text-white">--%</span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Station Info & Features Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       
       <!-- Card 1: WMO Specifications -->
-      <div class="glass-card rounded-2xl p-6 space-y-3">
-        <h2 class="text-base font-bold text-white flex items-center space-x-2">
-          <span>📋 Паспорт станции</span>
-        </h2>
-        <ul class="text-xs text-slate-300 space-y-2 font-mono">
-          <li class="flex justify-between border-b border-slate-800 pb-1">
-            <span class="text-slate-400">Индекс ВМО:</span>
-            <span class="text-sky-400 font-bold">36870</span>
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Паспорт станции</h2>
+        <ul class="text-xs text-slate-700 dark:text-slate-300 space-y-2 font-mono">
+          <li class="flex justify-between border-b border-slate-200 dark:border-slate-800 pb-1.5">
+            <span class="text-slate-500 dark:text-slate-400">Индекс ВМО:</span>
+            <span class="text-sky-700 dark:text-sky-400 font-bold">36870</span>
           </li>
-          <li class="flex justify-between border-b border-slate-800 pb-1">
-            <span class="text-slate-400">Координаты:</span>
+          <li class="flex justify-between border-b border-slate-200 dark:border-slate-800 pb-1.5">
+            <span class="text-slate-500 dark:text-slate-400">Координаты:</span>
             <span>43.24°, 76.91°</span>
           </li>
-          <li class="flex justify-between border-b border-slate-800 pb-1">
-            <span class="text-slate-400">Часовой пояс:</span>
+          <li class="flex justify-between border-b border-slate-200 dark:border-slate-800 pb-1.5">
+            <span class="text-slate-500 dark:text-slate-400">Часовой пояс:</span>
             <span>Asia/Almaty</span>
           </li>
-          <li class="flex justify-between border-b border-slate-800 pb-1">
-            <span class="text-slate-400">Архивный ряд:</span>
-            <span class="text-emerald-400 font-bold">1890–2026 гг.</span>
+          <li class="flex justify-between pb-0.5">
+            <span class="text-slate-500 dark:text-slate-400">Архивный ряд:</span>
+            <span class="text-emerald-700 dark:text-emerald-400 font-bold">1890–2026 гг.</span>
           </li>
         </ul>
       </div>
 
       <!-- Card 2: Climate Norms Intro -->
-      <div class="glass-card rounded-2xl p-6 space-y-3">
-        <h2 class="text-base font-bold text-white flex items-center space-x-2">
-          <span>📊 Климатическая норма ВМО</span>
-        </h2>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Расчет официального климатического базиса Всемирной метеорологической организации (период 1991–2020 гг.) для Алматы. Сравнение текущей фактической температуры с многолетним среднемесячным значением.
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Климатическая норма ВМО</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Климатический базис Всемирной метеорологической организации (1991–2020 гг.) для г. Алматы. Сравнение текущей температуры со средними многолетними значениями.
         </p>
-        <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&tab=archive" class="inline-block text-xs font-bold text-sky-400 hover:text-sky-300 transition">
-          Смотреть климатический дневник 136 лет →
+        <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&mode=archive" class="inline-block text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline">
+          Открыть климатический архив 136 лет →
         </a>
       </div>
 
       <!-- Card 3: Numerical Models -->
-      <div class="glass-card rounded-2xl p-6 space-y-3">
-        <h2 class="text-base font-bold text-white flex items-center space-x-2">
-          <span>🌐 Суперкомпьютерные модели</span>
-        </h2>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Для точки Алматы выполняется прямое сопоставление 5 независимых моделей высокого разрешения: ECMWF IFS (9 км), DWD ICON (13 км), NOAA GFS (13 км), JMA GSM (13 км) и GEM (15 км).
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Мировые модели погоды</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Для точки Алматы доступно сопоставление 5 независимых моделей: ECMWF IFS (9 км), DWD ICON (13 км), NOAA GFS (13 км), WeatherNext 2 и CMC GEM.
         </p>
-        <a href="../models.html" class="inline-block text-xs font-bold text-sky-400 hover:text-sky-300 transition">
+        <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&mode=models" class="inline-block text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline">
           Сравнить прогнозы 5 моделей →
         </a>
       </div>
@@ -201,26 +214,26 @@
     </div>
 
     <!-- SEO Text Block -->
-    <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
-      <h2 class="text-lg font-bold text-white">Метеорологические наблюдения и архив погоды в г. Алматы</h2>
-      <div class="text-xs text-slate-300 leading-relaxed space-y-2">
+    <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-base font-bold text-slate-900 dark:text-white">Наблюдения и архив погоды в г. Алматы</h2>
+      <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
         <p>
-          Опорная метеорологическая станция <strong>Алматы</strong> (индекс Всемирной метеорологической организации #36870) обеспечивает непрерывный инструментальный мониторинг атмосферных процессов в регионе Казахстан, Заилийский Алатау.
+          Опорная метеорологическая станция <strong>Алматы</strong> (индекс Всемирной метеорологической организации 36870) обеспечивает непрерывный инструментальный мониторинг атмосферных процессов в регионе Казахстан, Заилийский Алатау.
         </p>
         <p>
-          В метеорологическом терминале «МетеоПортал» доступны исторические верифицированные ряды наблюдений с 1890 по 2026 год, расчет температурных аномалий, детектор снежного покрова и прогноз осадков высокой точности.
+          На МетеоПортале доступны исторические ряды наблюдений с 1890 по 2026 год, расчёт температурных аномалий, мониторинг снежного покрова и почасовой прогноз осадков.
         </p>
       </div>
 
-      <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-3">
-        <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition">
-          Перейти к полному графику погоды Алматы
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2.5">
+        <a href="../index.html?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B" class="btn-primary">
+          Почасовой прогноз: Алматы
         </a>
-        <a href="../snow.html" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition">
-          Карта снежного покрова РФ
+        <a href="../snow.html" class="btn-secondary">
+          Карта снежного покрова
         </a>
-        <a href="../anomalies.html" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition">
-          Карта температурных аномалий
+        <a href="../anomalies.html" class="btn-secondary">
+          Карта аномалий
         </a>
       </div>
     </div>
@@ -228,10 +241,10 @@
   </main>
 
   <!-- Footer -->
-  <footer class="glass border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-4 space-y-2">
-      <p>© 2026 МетеоПортал РФ · Независимый гидрометеорологический агрегатор открытых данных</p>
-      <p class="text-[11px]">Метеостанция #36870 · Координаты: 43.2400°N, 76.9100°E</p>
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 space-y-1.5">
+      <p>© 2026 МетеоПортал РФ · Независимый информационный агрегатор открытых данных</p>
+      <p class="text-[11px] font-mono">Метеостанция 36870 · 43.2400°N, 76.9100°E</p>
     </div>
   </footer>
 

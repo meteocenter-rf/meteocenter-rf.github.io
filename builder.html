@@ -1,14 +1,23 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru" class="light">
 <head>
   <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Конструктор МетеоПортала — Визуальная студия настройки | МетеоПортал</title>
+  <title>Конструктор МетеоПортала — Настройка разделов</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
+    (function() {
+      var t = null;
+      try { t = localStorage.getItem('meteo_theme_v2'); } catch(e) {}
+      if (t === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      }
+    })();
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -21,6 +30,7 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="meteo-theme.css">
   <style>
     /* Master Typography & Ergonomics: Zero-Drift Cyrillic & Tabular Numerics */
     body {
@@ -73,49 +83,29 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased select-none">
 
   <!-- TOP APP BAR -->
-  <header class="h-16 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md px-4 flex items-center justify-between z-30 shrink-0">
-    <a href="index.html" class="flex items-center space-x-3 hover:opacity-90 transition group" title="Вернуться на МетеоПортал">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white font-black shadow-lg shadow-sky-500/20">
-        🛠️
+  <header class="h-14 site-header px-4 flex items-center justify-between z-30 shrink-0">
+    <a href="index.html" class="flex items-center space-x-2.5 hover:opacity-90 transition" title="Вернуться на МетеоПортал">
+      <div class="w-8 h-8 rounded-lg bg-[#006bb6] flex items-center justify-center text-white shrink-0">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
       </div>
       <div>
-        <h1 class="text-xs sm:text-sm font-extrabold tracking-tight flex items-center gap-1.5">
-          <span>КОНСТРУКТОР</span>
-          <span class="hidden sm:inline">МЕТЕОПОРТАЛА</span>
-          <span class="hidden md:inline text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30">Studio v1.0</span>
-        </h1>
-        <p class="hidden md:block text-[11px] text-slate-400">Визуальная сборка и кастомизация компонентов</p>
+        <h1 class="text-sm font-bold tracking-tight text-slate-900 dark:text-white">Конструктор МетеоПортала</h1>
+        <p class="hidden md:block text-[11px] text-slate-500 dark:text-slate-400">Настройка блоков и предпросмотр</p>
       </div>
     </a>
 
     <!-- VIEWPORT SWITCHER -->
-    <div class="hidden md:flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs font-medium space-x-1">
-      <button onclick="setViewport('desktop')" id="vp-desktop" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white font-semibold transition flex items-center gap-1.5 shadow-sm">
-        <span>🖥️</span> <span>ПК (100%)</span>
-      </button>
-      <button onclick="setViewport('tablet')" id="vp-tablet" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5">
-        <span>📱</span> <span>Планшет (768px)</span>
-      </button>
-      <button onclick="setViewport('mobile')" id="vp-mobile" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5">
-        <span>📲</span> <span>Смартфон (390px)</span>
-      </button>
+    <div class="hidden md:flex seg-control">
+      <button onclick="setViewport('desktop')" id="vp-desktop" class="seg-btn seg-btn-active">ПК (100%)</button>
+      <button onclick="setViewport('tablet')" id="vp-tablet" class="seg-btn">Планшет (768px)</button>
+      <button onclick="setViewport('mobile')" id="vp-mobile" class="seg-btn">Смартфон (390px)</button>
     </div>
 
     <!-- ACTION BUTTONS -->
     <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-      <button onclick="reloadPreview()" title="Перезагрузить окно предпросмотра" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-sm">
-        🔄
-      </button>
-
-      <button onclick="saveSiteToDisk()" id="btn-save" class="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-emerald-900/30 active:scale-95">
-        <span>💾</span>
-        <span class="hidden sm:inline">Сохранить</span>
-      </button>
-
-      <button onclick="deployToGithub()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 text-xs font-bold transition flex items-center gap-1.5 active:scale-95">
-        <span>🚀</span>
-        <span class="hidden sm:inline">Опубликовать</span>
-      </button>
+      <button onclick="reloadPreview()" title="Перезагрузить предпросмотр" class="btn-secondary">Обновить</button>
+      <button onclick="saveSiteToDisk()" id="btn-save" class="btn-primary">Сохранить</button>
+      <button onclick="deployToGithub()" class="btn-secondary">Опубликовать</button>
     </div>
   </header>
 

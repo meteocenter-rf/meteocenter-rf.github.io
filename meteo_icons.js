@@ -402,27 +402,27 @@
     const allSlots = [];
     days.forEach(d => d.slots.forEach(s => allSlots.push(s)));
     const N = allSlots.length;
-    const slotWidth = (N <= 12) ? 96 : 72; // 96px for 3 days to fill desktop card; 72px for 7-14+ days
+    const slotWidth = (N <= 12) ? 94 : 74;
     const totalW = N * slotWidth;
-    const ribbonH = 76;
+    const ribbonH = 80;
     const bandH = 34;
 
     const allTemps = allSlots.map(s => s.temp);
     const minT = Math.min(...allTemps);
     const maxT = Math.max(...allTemps);
     const rangeT = Math.max(1, maxT - minT);
-    const availH = ribbonH - bandH - 10;
+    const availH = ribbonH - bandH - 12;
 
     // Compute topY and bottomY for each slot
     const steps = allSlots.map(s => {
-      const norm = (s.temp - minT) / rangeT; // 0 (coldest) to 1 (warmest)
-      const topY = Math.round((1 - norm) * availH + 5);
+      const norm = (s.temp - minT) / rangeT;
+      const topY = Math.round((1 - norm) * availH + 6);
       const bottomY = topY + bandH;
       const midY = topY + bandH / 2;
       return { temp: s.temp, topY, bottomY, midY };
     });
 
-    // Build solid continuous stepped SVG polygon path (ZERO SEAMS, ZERO GAPS)
+    // Build continuous stepped SVG polygon path
     let pathD = `M 0 ${steps[0].topY}`;
     for (let i = 0; i < N; i++) {
       const xEnd = (i + 1) * slotWidth;
@@ -441,36 +441,50 @@
     }
     pathD += ` Z`;
 
+    const isDark = (typeof document !== 'undefined') && document.documentElement.classList.contains('dark');
+    const avgTemp = allTemps.reduce((a, b) => a + b, 0) / Math.max(1, allTemps.length);
+    const isWarmBand = avgTemp > 2;
+    const gradTop = isWarmBand
+      ? (isDark ? '#b45309' : '#fef08a')
+      : (isDark ? '#0369a1' : '#d6eeff');
+    const gradBot = isWarmBand
+      ? (isDark ? '#92400e' : '#fde047')
+      : (isDark ? '#075985' : '#b2dcfb');
+    const strokeCol = isWarmBand
+      ? (isDark ? '#f59e0b' : '#eab308')
+      : (isDark ? '#38bdf8' : '#7bc1f2');
+    const tempInk = isDark ? '#f8fafc' : (isWarmBand ? '#713f12' : '#0c4a6e');
+
     // Temperature text labels rendered centered on the ribbon
     const tempTexts = steps.map((st, i) => {
       const cx = i * slotWidth + slotWidth / 2;
       const sign = st.temp > 0 ? `+${st.temp}` : `${st.temp}`;
       return `
-        <text x="${cx}" y="${st.midY}" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono', 'Inter', system-ui, sans-serif" font-weight="800" font-size="14.5" fill="#082f49" class="select-none pointer-events-none font-bold" style="font-variant-numeric: proportional-nums !important; font-feature-settings: 'pnum' 1 !important;">
-          ${sign}
+        <text x="${cx}" y="${st.midY}" text-anchor="middle" dominant-baseline="central" font-family="'Onest', 'Inter', system-ui, sans-serif" font-weight="700" font-size="14" fill="${tempInk}" class="select-none pointer-events-none weather-num">
+          ${sign}°
         </text>
       `;
     }).join('');
 
     // Row 1: Day Columns Header & Weather Icons
     const daysColumnsHtml = days.map((d, dIdx) => {
-      const dayHeaderColor = d.isWeekend ? 'text-rose-500 dark:text-rose-400' : 'text-sky-600 dark:text-sky-400';
-      const dayBorder = (dIdx > 0) ? 'border-l border-slate-200/80 dark:border-slate-800' : '';
+      const dayHeaderColor = d.isWeekend ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-slate-100';
+      const dayBorder = (dIdx > 0) ? 'border-l border-slate-200 dark:border-slate-800' : '';
 
       const slotsHtml = d.slots.map(s => `
         <div style="width: ${slotWidth}px;" class="shrink-0 flex flex-col items-center">
-          <div class="py-1 text-center text-[11px] font-semibold text-slate-500 dark:text-slate-400 select-none">
+          <div class="py-1 text-center text-[11px] font-medium text-slate-500 dark:text-slate-400 select-none">
             ${s.name}
           </div>
-          <div class="py-1 flex items-center justify-center h-12" title="${s.name}: ${s.hour}, ${s.temp}°C, WMO ${s.code}">
-            ${renderDetailedMeteoIcon(s, 46)}
+          <div class="py-1 flex items-center justify-center h-11" title="${s.name} (${s.hour}): ${s.temp > 0 ? '+' : ''}${s.temp}°C, ${getWmoDescription(s.code)}">
+            ${renderDetailedMeteoIcon(s, 42)}
           </div>
         </div>
       `).join('');
 
       return `
         <div style="width: ${d.slots.length * slotWidth}px;" class="shrink-0 ${dayBorder} px-0 flex flex-col">
-          <div class="px-3 py-2 text-sm font-extrabold tracking-tight ${dayHeaderColor} border-b border-slate-200/60 dark:border-slate-800/80" style="font-variant-numeric: proportional-nums !important; font-feature-settings: 'pnum' 1 !important;">
+          <div class="px-3 py-2 text-[13px] font-semibold tracking-tight ${dayHeaderColor} border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30">
             ${d.dateStr}
           </div>
           <div class="flex">
@@ -480,28 +494,28 @@
       `;
     }).join('');
 
-    // Row 3: Wind & Gusts Cards (matching the slot width)
+    // Row 3: Wind & Gusts Cells (clean editorial styling, no heavy borders)
     const windsHtml = allSlots.map(s => {
-      let gustBg = 'bg-slate-200/60 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300';
+      let gustCls = 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300';
       if (s.gust >= 15) {
-        gustBg = 'bg-rose-500/25 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 font-extrabold border-t border-rose-300/40 dark:border-rose-700/50';
+        gustCls = 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 font-semibold';
       } else if (s.gust >= 10) {
-        gustBg = 'bg-amber-500/25 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 font-bold border-t border-amber-300/40 dark:border-amber-700/50';
+        gustCls = 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 font-semibold';
       }
 
       return `
         <div style="width: ${slotWidth}px;" class="shrink-0 px-1 py-1">
-          <div class="wind-pill text-center rounded-lg bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 overflow-hidden shadow-xs">
-            <div class="pt-2 pb-1.5 px-0.5">
-              <div class="font-mono font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-none" style="font-variant-numeric: proportional-nums !important; font-feature-settings: 'pnum' 1 !important;">${s.wind}</div>
+          <div class="text-center rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+            <div class="pt-1.5 pb-1 px-0.5">
+              <div class="weather-num font-semibold text-xs sm:text-[13px] text-slate-900 dark:text-slate-100 leading-none">${s.wind}</div>
               <div class="flex items-center justify-center gap-1 text-[10px] mt-1 text-slate-500 dark:text-slate-400">
-                <svg style="transform: rotate(${s.dir}deg)" class="w-2.5 h-2.5 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg style="transform: rotate(${s.dir}deg)" class="w-2.5 h-2.5 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19V5m0 0l-4 4m4-4l4 4"/>
                 </svg>
-                <span class="font-medium">${s.dirName}</span>
+                <span>${s.dirName}</span>
               </div>
             </div>
-            <div class="py-1 px-0.5 font-mono text-[11px] ${gustBg} tracking-tight" style="font-variant-numeric: proportional-nums !important; font-feature-settings: 'pnum' 1 !important;">
+            <div class="py-0.5 px-0.5 weather-num text-[11px] ${gustCls}" title="Порывы ветра, м/с">
               ${s.gust}
             </div>
           </div>
@@ -514,98 +528,74 @@
     let daysWord = `${days.length} дней`;
     if (days.length === 1) daysWord = '1 день';
     else if (days.length >= 2 && days.length <= 4) daysWord = `${days.length} дня`;
-    else if (days.length === 7) daysWord = '7 дней (неделю)';
+    else if (days.length === 7) daysWord = '7 дней';
     else if (days.length === 10) daysWord = '10 дней';
-    else if (days.length === 14) daysWord = '14 дней (2 недели)';
-    else if (days.length === 16) daysWord = '16 дней';
+    else if (days.length === 14) daysWord = '14 дней';
 
     return `
-      <div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 overflow-hidden mb-6">
-        <!-- Header: Breadcrumbs & Title & Day Selector & Nav -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 gap-3 border-b border-slate-100 dark:border-slate-800/80">
+      <div class="w-full glass-card rounded-xl p-4 overflow-hidden mb-4">
+        <div class="flex flex-wrap items-center justify-between pb-3 gap-2 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <div class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tracking-tight truncate">
-              Россия / ${region || 'Регион РФ'}
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+              Погода в г. ${city ? city.replace(/^г\.\s*/i, '') : 'Москва'} на ${daysWord}
+            </h2>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              По времени суток: ночь, утро, день, вечер · температура, ветер и порывы
             </div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 tracking-tight" style="font-variant-numeric: proportional-nums !important; font-feature-settings: 'pnum' 1 !important; letter-spacing: -0.01em;">
-              Погода в ${city ? (city.startsWith('г. ') ? city : 'г. ' + city) : 'городе'} на ${daysWord}
-            </h3>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Day Selector Toggle: 14 дней (2 нед.) / 10 дней / 7 дней / 3 дня -->
-            <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/60 dark:border-slate-700/60 text-[11px] font-bold" style="font-variant-numeric: proportional-nums !important; font-feature-settings: 'pnum' 1 !important;">
-              <button type="button" onclick="if(window.setGismeteoDays)window.setGismeteoDays(14)" class="px-2.5 py-1 rounded ${days.length === 14 ? 'bg-sky-600 text-white font-extrabold shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'} transition-colors cursor-pointer select-none" style="letter-spacing: -0.01em;">14 дней (2 нед.)</button>
-              <button type="button" onclick="if(window.setGismeteoDays)window.setGismeteoDays(10)" class="px-2.5 py-1 rounded ${days.length === 10 ? 'bg-sky-600 text-white font-extrabold shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'} transition-colors cursor-pointer select-none" style="letter-spacing: -0.01em;">10 дней</button>
-              <button type="button" onclick="if(window.setGismeteoDays)window.setGismeteoDays(7)" class="px-2.5 py-1 rounded ${days.length === 7 ? 'bg-sky-600 text-white font-extrabold shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'} transition-colors cursor-pointer select-none" style="letter-spacing: -0.01em;">7 дней</button>
-              <button type="button" onclick="if(window.setGismeteoDays)window.setGismeteoDays(3)" class="px-2.5 py-1 rounded ${days.length === 3 ? 'bg-sky-600 text-white font-extrabold shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'} transition-colors cursor-pointer select-none" style="letter-spacing: -0.01em;">3 дня</button>
+            <div class="seg-control text-xs">
+              <button type="button" onclick="if(typeof switchTab==='function'){switchTab('3days')}else if(window.setGismeteoDays){window.setGismeteoDays(3)}" class="seg-btn ${days.length === 3 ? 'is-active' : ''}">3 дня</button>
+              <button type="button" onclick="if(typeof switchTab==='function'){switchTab('week')}else if(window.setGismeteoDays){window.setGismeteoDays(7)}" class="seg-btn ${days.length === 7 ? 'is-active' : ''}">7 дней</button>
+              <button type="button" onclick="if(typeof switchTab==='function'){switchTab('14days')}else if(window.setGismeteoDays){window.setGismeteoDays(14)}" class="seg-btn ${days.length >= 10 ? 'is-active' : ''}">14 дней</button>
             </div>
-            <!-- Scroll Navigation Buttons -->
+            ${N > 12 ? `
             <div class="flex items-center gap-1">
-              <button onclick="document.getElementById('${randId}').scrollBy({left: -288, behavior: 'smooth'})" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" title="Назад">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+              <button type="button" onclick="document.getElementById('${randId}').scrollBy({left: -300, behavior: 'smooth'})" class="btn-secondary !px-2 !min-h-[30px]" aria-label="Прокрутить назад" title="Назад">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
               </button>
-              <button onclick="document.getElementById('${randId}').scrollBy({left: 288, behavior: 'smooth'})" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" title="Вперед">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              <button type="button" onclick="document.getElementById('${randId}').scrollBy({left: 300, behavior: 'smooth'})" class="btn-secondary !px-2 !min-h-[30px]" aria-label="Прокрутить вперед" title="Вперёд">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>
+            ` : ''}
           </div>
         </div>
 
-        <!-- Relative Wrapper with Scrollable Table and Floating Chevron Buttons -->
-        <div class="relative w-full group mt-1">
-          <!-- Scrollable Table -->
-          <div id="${randId}" class="overflow-x-auto scrollbar-thin pt-2 scroll-smooth">
+        <div class="relative w-full mt-2">
+          <div id="${randId}" class="overflow-x-auto pb-1 scroll-smooth">
             <div style="min-width: ${totalW}px;" class="flex flex-col select-none">
-              <!-- Row 1: Day Columns with Periods and Weather Icons -->
               <div class="flex w-full">
                 ${daysColumnsHtml}
               </div>
 
-              <!-- Row 2: Section Label for Temperature -->
-              <div class="px-2 pt-2.5 pb-1 text-xs font-bold text-slate-600 dark:text-slate-400">
+              <div class="px-2 pt-3 pb-1 text-xs font-semibold text-slate-600 dark:text-slate-400">
                 Температура воздуха, °C
               </div>
 
-              <!-- Row 3: CONTINUOUS STEPPED SVG RIBBON (ZERO CUTS, ZERO GAPS) -->
               <div class="w-full relative" style="height: ${ribbonH}px;">
                 <svg width="${totalW}" height="${ribbonH}" viewBox="0 0 ${totalW} ${ribbonH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="overflow-visible block">
                   <defs>
-                    <linearGradient id="frostGrad_${randId}" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#cbe8fe"/>
-                      <stop offset="100%" stop-color="#90cdf4"/>
+                    <linearGradient id="tempRibbonGrad_${randId}" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="${gradTop}"/>
+                      <stop offset="100%" stop-color="${gradBot}"/>
                     </linearGradient>
-                    <filter id="ribbonShadow_${randId}" x="-2%" y="-5%" width="104%" height="115%">
-                      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0284c7" flood-opacity="0.15"/>
-                    </filter>
                   </defs>
-                  <path d="${pathD}" fill="url(#frostGrad_${randId})" stroke="#7ec3f5" stroke-width="1.2" stroke-linejoin="miter" filter="url(#ribbonShadow_${randId})"/>
+                  <path d="${pathD}" fill="url(#tempRibbonGrad_${randId})" stroke="${strokeCol}" stroke-width="1.25" stroke-linejoin="miter"/>
                   ${tempTexts}
                 </svg>
               </div>
 
-              <!-- Row 4: Section Label for Wind -->
-              <div class="px-2 pt-3 pb-1 flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">
-                <svg class="w-3.5 h-3.5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="10" stroke-width="2"/>
-                  <path stroke-linecap="round" stroke-width="2" d="M12 16v-4m0-4h.01"/>
-                </svg>
+              <div class="px-2 pt-3 pb-1 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
                 <span>Ветер и порывы, м/с</span>
+                <span class="text-[11px] font-normal text-slate-500">верх — скорость, низ — порывы</span>
               </div>
 
-              <!-- Row 5: Wind & Gusts Modular Cards -->
               <div class="flex w-full">
                 ${windsHtml}
               </div>
             </div>
           </div>
-
-          <!-- Floating Chevron Scroll Arrows for instant easy scrolling (matches Gismeteo UX) -->
-          <button type="button" onclick="document.getElementById('${randId}').scrollBy({left: 360, behavior: 'smooth'})" class="hidden sm:flex absolute right-1 top-[48%] -translate-y-1/2 z-20 w-8 h-16 rounded-xl bg-white/90 dark:bg-slate-800/90 backdrop-blur-md shadow-md border border-slate-200/90 dark:border-slate-700/80 items-center justify-center text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-white dark:hover:bg-slate-800 hover:scale-105 transition-all cursor-pointer select-none" title="Прокрутить прогноз вперед">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
-          </button>
-          <button type="button" onclick="document.getElementById('${randId}').scrollBy({left: -360, behavior: 'smooth'})" class="hidden sm:flex absolute left-1 top-[48%] -translate-y-1/2 z-20 w-8 h-16 rounded-xl bg-white/90 dark:bg-slate-800/90 backdrop-blur-md shadow-md border border-slate-200/90 dark:border-slate-700/80 items-center justify-center text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-white dark:hover:bg-slate-800 hover:scale-105 transition-all cursor-pointer select-none" title="Прокрутить прогноз назад">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
-          </button>
         </div>
       </div>
     `;
