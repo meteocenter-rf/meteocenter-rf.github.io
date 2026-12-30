@@ -117,8 +117,8 @@ for (let idx = 0; idx < validCatalog.length; idx++) {
       }
     };
   </script>
-  <link rel="stylesheet" href="../meteo-theme.css">
-  <script src="../meteo_icons.js"></script>
+  <link rel="stylesheet" href="../meteo-theme.css?v=3">
+  <script src="../meteo_icons.js?v=3"></script>
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -397,7 +397,7 @@ for (let idx = 0; idx < validCatalog.length; idx++) {
       }
     })();
   </script>
-  <script src="../monetization.js" defer></script>
+  <script src="../monetization.js?v=3" defer></script>
 </body>
 </html>`;
 
