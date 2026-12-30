@@ -1,27 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="fav-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090d16"/>
-      <stop offset="50%" stop-color="#0c2340"/>
-      <stop offset="100%" stop-color="#0284c7"/>
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#005694"/>
     </linearGradient>
-    <linearGradient id="fav-cloud" x1="0%" y1="0%" x2="100%" y2="100%">
+    <radialGradient id="fav-sun" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="50%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </radialGradient>
+    <linearGradient id="fav-cloud" x1="25%" y1="0%" x2="55%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#94a3b8"/>
-    </linearGradient>
-    <linearGradient id="fav-sun" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="fav-bolt" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="45%" stop-color="#fef08a"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
+      <stop offset="65%" stop-color="#eef4fb"/>
+      <stop offset="100%" stop-color="#cbd9e8"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#fav-bg)"/>
-  <rect width="62" height="62" x="1" y="1" rx="15" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6"/>
-  <circle cx="24" cy="24" r="9" fill="url(#fav-sun)"/>
-  <path d="M22 38 a9 9 0 0 1 1-17.5 A12.5 12.5 0 0 1 44.5 24.5 a8.5 8.5 0 0 1 -2.5 13.5 Z" fill="url(#fav-cloud)"/>
-  <polygon points="34,22 24,37 33,37 30,49 43,33 34,33" fill="url(#fav-bolt)"/>
+  <circle cx="40.5" cy="23.5" r="10.5" fill="url(#fav-sun)"/>
+  <path d="M16.5 46.5h29c4.7 0 8.5-3.4 8.5-7.7 0-3.9-3-7.1-7-7.6-1-5.5-5.8-9.7-11.7-9.7-4.9 0-9.2 3-10.9 7.3-.8-.2-1.6-.3-2.5-.3-5 0-9.1 3.8-9.3 8.6-.2 5 3.6 9.4 8.9 9.4z" fill="url(#fav-cloud)"/>
 </svg>

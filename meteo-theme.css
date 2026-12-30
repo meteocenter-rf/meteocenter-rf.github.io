@@ -728,7 +728,6 @@ html.dark .dropdown-item:hover {
   color: var(--ink-primary) !important;
 }
 
-.hidden,
 .modal-backdrop.hidden,
 html.light .modal-backdrop.hidden,
 html.dark .modal-backdrop.hidden {
@@ -766,7 +765,125 @@ html.dark .modal-card {
   overflow-y: auto;
 }
 
-/* ================= SUBTLE COOKIE BAR (NON-INTRUSIVE < 10% VIEWPORT) ================= */
+/* ================= SUBTLE ATMOSPHERIC HERO WASHES (WCAG AAA SAFE) ================= */
+.hero-sky-clear {
+  background: linear-gradient(155deg, #fffdf5 0%, #ffffff 55%) !important;
+}
+html.dark .hero-sky-clear {
+  background: linear-gradient(155deg, #1a1f28 0%, #131b2b 60%) !important;
+}
+.hero-sky-cloudy {
+  background: linear-gradient(155deg, #f4f8fc 0%, #ffffff 58%) !important;
+}
+html.dark .hero-sky-cloudy {
+  background: linear-gradient(155deg, #172133 0%, #131b2b 60%) !important;
+}
+.hero-sky-precip {
+  background: linear-gradient(155deg, #eef6fc 0%, #ffffff 60%) !important;
+}
+html.dark .hero-sky-precip {
+  background: linear-gradient(155deg, #132238 0%, #131b2b 62%) !important;
+}
+.hero-sky-snow {
+  background: linear-gradient(155deg, #f0f9ff 0%, #ffffff 60%) !important;
+}
+html.dark .hero-sky-snow {
+  background: linear-gradient(155deg, #14253a 0%, #131b2b 62%) !important;
+}
+.hero-sky-storm {
+  background: linear-gradient(155deg, #edf2f7 0%, #ffffff 60%) !important;
+}
+html.dark .hero-sky-storm {
+  background: linear-gradient(155deg, #1a2232 0%, #131b2b 62%) !important;
+}
+.hero-sky-night {
+  background: linear-gradient(155deg, #f1f5fb 0%, #ffffff 60%) !important;
+}
+html.dark .hero-sky-night {
+  background: linear-gradient(155deg, #111a2c 0%, #131b2b 62%) !important;
+}
+
+/* ================= ZERO-CLS RSYA & MONETIZATION HUB ================= */
+.rsya-slot {
+  width: 100%;
+  margin: 0;
+}
+.rsya-slot:empty,
+.rsya-slot[data-rsya-active="false"] {
+  display: none !important;
+}
+.rsya-slot[data-rsya-active="true"] {
+  min-height: 96px;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.monetize-hub {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+}
+@media (min-width: 900px) {
+  .monetize-hub {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+}
+.monetize-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow-card);
+}
+.monetize-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui), color var(--dur-ui) var(--ease-ui);
+}
+.monetize-chip:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.monetize-service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  transition: border-color var(--dur-ui) var(--ease-ui), background-color var(--dur-ui) var(--ease-ui);
+}
+.monetize-service-row:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+/* Offscreen heavy sections performance */
+.cv-auto-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+/* ================= SUBTLE COOKIE BAR (SLIM, NON-INTRUSIVE) ================= */
 #cookie-notice {
   background: var(--bg-surface) !important;
   color: var(--ink-secondary) !important;

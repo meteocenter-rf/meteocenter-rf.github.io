@@ -61,11 +61,19 @@
   <link rel="apple-touch-icon" href="favicon.svg">
 
   <!-- Open Graph / Social Media Meta Tags -->
+  <link rel="canonical" href="https://meteocenter-rf.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="МетеоПортал · Независимый погодный агрегатор и климатический архив">
   <meta property="og:description" content="Информационный агрегатор открытых данных о погоде: архив с 1890 по 2026 год, онлайн-радар осадков RainViewer, открытые модели ECMWF/ICON/GFS. Сервис не является государственным ресурсом.">
   <meta property="og:url" content="https://meteocenter-rf.github.io/">
+  <meta property="og:image" content="https://meteocenter-rf.github.io/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="МетеоПортал">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="МетеоПортал · Погода, радар и архив ВМО 1890–2026">
+  <meta name="twitter:description" content="Погода онлайн по 5 мировым моделям, радар осадков и 136-летний архив климата.">
+  <meta name="twitter:image" content="https://meteocenter-rf.github.io/og-preview.png">
 
     <!-- Extended Schema.org Microdata (WebSite, WeatherForecast, FAQPage, BreadcrumbList) -->
   <script type="application/ld+json">
@@ -595,8 +603,15 @@
       lockBodyScroll(false);
     };
 
-    window.openDonationModal = function() {
+    window.openDonationModal = function(presetAmount) {
       if (typeof resetDonationModal === 'function') resetDonationModal();
+      const amt = parseInt(presetAmount, 10);
+      if (!isNaN(amt) && amt >= 50 && typeof setDonationVal === 'function') {
+        setDonationVal(amt);
+      }
+      if (typeof window.trackMeteoGoal === 'function') {
+        window.trackMeteoGoal('donate_open', { amount: (!isNaN(amt) && amt >= 50) ? amt : 300 });
+      }
       const m = document.getElementById('donation-modal');
       if (m) {
         m.classList.remove('hidden');
@@ -670,10 +685,10 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 sm:gap-4">
       <!-- Brand -->
       <a href="index.html" class="flex items-center gap-2 shrink-0 hover:opacity-90 transition" title="На главную страницу МетеоПортала">
-        <span class="w-8 h-8 rounded-lg bg-sky-600 dark:bg-sky-500 flex items-center justify-center shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="10" cy="10" r="4" fill="#fde047" stroke="#fde047"/>
-            <path d="M8 18h9a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.8 11.5 3.5 3.5 0 0 0 8 18Z" fill="#ffffff" stroke="#ffffff"/>
+        <span class="w-8 h-8 rounded-lg bg-[#006bb6] dark:bg-[#0284c7] flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-6 h-6" fill="none" aria-hidden="true">
+            <circle cx="20.5" cy="11.5" r="5.2" fill="#fde047"/>
+            <path d="M8.5 23h14.3a4.1 4.1 0 0 0 .3-8.2 5.9 5.9 0 0 0-11.2-1.8 4.6 4.6 0 0 0-3.4 10Z" fill="#ffffff"/>
           </svg>
         </span>
         <span class="text-base font-bold tracking-tight text-slate-900 dark:text-slate-100">МетеоПортал</span>
@@ -711,11 +726,13 @@
         <a href="snow.html" class="site-nav-link hidden lg:inline-flex" title="Снежный покров и прогнозы снега">Снег</a>
         <a href="models.html" class="site-nav-link hidden lg:inline-flex" title="Сравнение моделей погоды">Модели</a>
         <a href="articles.html" class="site-nav-link hidden xl:inline-flex" title="Статьи о метеорологии">Журнал</a>
+        <a href="services.html" class="site-nav-link hidden lg:inline-flex" title="Выгрузка данных, виджеты и реклама">Услуги</a>
 
         <span class="hidden lg:inline-block w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1" aria-hidden="true"></span>
 
-        <button type="button" onclick="openDonationModal()" class="header-icon-btn hidden sm:inline-flex" title="Поддержать проект" aria-label="Поддержать проект">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <button type="button" onclick="openDonationModal()" class="header-icon-btn header-icon-btn-bordered inline-flex" title="Поддержать проект" aria-label="Поддержать проект">
+          <svg class="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span class="hidden xl:inline text-xs font-semibold">Поддержать</span>
         </button>
 
         <div class="relative inline-block text-left">
@@ -866,9 +883,13 @@
       </div>
     </div>
 
+    <!-- ================= MONETIZATION & SERVICES HUB (CLEAN EDITORIAL) ================= -->
+    <div id="meteo-rsya-top" class="rsya-slot" data-meteo-rsya="topBanner" aria-label="Рекламный блок"></div>
+    <div id="meteo-monetize-main" data-meteo-monetize="main" data-city-source="current"></div>
+
     <!-- ================= COLLAPSIBLE TOOLS: PROTOCOL, WIDGET & CITY CATALOG ================= -->
     <div class="space-y-2.5 pt-2">
-      <details id="report-card" class="glass-card rounded-xl px-4 py-3 group">
+      <details id="report-card" class="glass-card rounded-xl px-4 py-3 group cv-auto-section">
         <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none list-none">
           <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
             <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -920,7 +941,7 @@
       </details>
 
       <!-- City Catalog (SEO Internal Linking) -->
-      <details class="glass-card rounded-xl px-4 py-3 group">
+      <details class="glass-card rounded-xl px-4 py-3 group cv-auto-section">
         <summary class="flex items-center justify-between cursor-pointer select-none list-none text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
@@ -5379,6 +5400,7 @@
         lat: lat,
         lon: lon,
         current: {
+          wmo: curr.weather_code != null ? Number(curr.weather_code) : 0,
           temp: curTemp != null ? curTemp : curr.temperature_2m,
           apparent: curr.apparent_temperature,
           icon: cIcon,
@@ -5713,7 +5735,8 @@
       if (ribTemp) ribTemp.innerText = tSign;
       if (ribIcon) {
         if (typeof getMeteoIconSvg === 'function') {
-          ribIcon.innerHTML = getMeteoIconSvg(c.wmo != null ? c.wmo : 2, c.is_day != null ? c.is_day : 1, 20);
+          const ribWmo = (typeof resolveWmoCode === 'function') ? resolveWmoCode(c.wmo, c.condition) : (c.wmo != null ? c.wmo : 2);
+          ribIcon.innerHTML = getMeteoIconSvg(ribWmo, c.is_day != null ? c.is_day : 1, 22);
         } else {
           ribIcon.innerText = c.icon || '';
         }
@@ -6152,28 +6175,11 @@
     // METEOCENTER PREMIUM VECTOR & INFOGRAPHICS ENGINE (Apple Weather & Windy standard)
     // =========================================================================
     function getAnimatedWeatherSvg(wmoCode, isDay) {
-      const code = parseInt(wmoCode, 10) || 0;
-      const day = (isDay === 0 || isDay === false) ? 0 : 1;
-      if (code === 0) {
-        if (day === 0) {
-          return '<svg class="mc-wx-icon" viewBox="0 0 72 72"><path d="M46 43A16 16 0 0 1 29 17a16 16 0 1 0 24 21 15.8 15.8 0 0 1-7 5Z" fill="#fde68a" stroke="#f59e0b" stroke-width="1.4"/><circle cx="51" cy="19" r="1.6" fill="#fef08a"/><circle cx="58" cy="28" r="1.2" fill="#bae6fd"/></svg>';
-        }
-        return '<svg class="mc-wx-icon" viewBox="0 0 72 72"><g class="mc-wx-sun-rays" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"><line x1="36" y1="8" x2="36" y2="14"/><line x1="36" y1="58" x2="36" y2="64"/><line x1="8" y1="36" x2="14" y2="36"/><line x1="58" y1="36" x2="64" y2="36"/><line x1="16.2" y1="16.2" x2="20.5" y2="20.5"/><line x1="51.5" y1="51.5" x2="55.8" y2="55.8"/><line x1="55.8" y1="16.2" x2="51.5" y2="20.5"/><line x1="20.5" y1="51.5" x2="16.2" y2="55.8"/></g><circle cx="36" cy="36" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/></svg>';
+      if (typeof getMeteoIconSvg === 'function') {
+        const resolved = (typeof resolveWmoCode === 'function') ? resolveWmoCode(wmoCode, '') : (parseInt(wmoCode, 10) || 2);
+        return getMeteoIconSvg(resolved, isDay, 64);
       }
-      if (code >= 95) {
-        return '<svg class="mc-wx-icon" viewBox="0 0 72 72"><g class="mc-wx-cloud"><path d="M20 43h31a10.5 10.5 0 0 0 1.1-20.9A14.5 14.5 0 0 0 22.4 19 11.5 11.5 0 0 0 20 43Z" fill="rgba(148,163,184,0.92)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/></g><polygon class="mc-wx-bolt" points="38,41 29,54 36,54 33,65 45,50 38,50" fill="#fde047"/></svg>';
-      }
-      if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
-        return '<svg class="mc-wx-icon" viewBox="0 0 72 72"><g class="mc-wx-cloud"><path d="M21 44h30a10.5 10.5 0 0 0 1.1-20.9A14.5 14.5 0 0 0 23.2 20 11.5 11.5 0 0 0 21 44Z" fill="rgba(226,232,240,0.94)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/></g><g fill="#bae6fd"><circle class="mc-wx-flake" cx="26" cy="52" r="2.3"/><circle class="mc-wx-flake" cx="37" cy="54" r="2.3"/><circle class="mc-wx-flake" cx="48" cy="52" r="2.3"/></g></svg>';
-      }
-      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-        return '<svg class="mc-wx-icon" viewBox="0 0 72 72"><g class="mc-wx-cloud"><path d="M21 44h30a10.5 10.5 0 0 0 1.1-20.9A14.5 14.5 0 0 0 23.2 20 11.5 11.5 0 0 0 21 44Z" fill="rgba(203,213,225,0.94)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"/></g><g stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"><line class="mc-wx-drop" x1="26" y1="49" x2="23" y2="58"/><line class="mc-wx-drop" x1="37" y1="49" x2="34" y2="58"/><line class="mc-wx-drop" x1="48" y1="49" x2="45" y2="58"/></g></svg>';
-      }
-      if (code === 3 || code === 45 || code === 48) {
-        return '<svg class="mc-wx-icon" viewBox="0 0 72 72"><g class="mc-wx-cloud"><path d="M20 48h32a11 11 0 0 0 1.2-21.9A15 15 0 0 0 22.8 22 12 12 0 0 0 20 48Z" fill="rgba(203,213,225,0.92)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/></g><line x1="18" y1="55" x2="54" y2="55" stroke="rgba(148,163,184,0.6)" stroke-width="2" stroke-linecap="round"/></svg>';
-      }
-      /* WMO 1-2: Переменная облачность */
-      return '<svg class="mc-wx-icon" viewBox="0 0 72 72"><g class="mc-wx-sun-rays" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"><line x1="27" y1="7" x2="27" y2="12"/><line x1="9" y1="25" x2="14" y2="25"/><line x1="14.3" y1="12.3" x2="17.8" y2="15.8"/><line x1="39.7" y1="12.3" x2="36.2" y2="15.8"/></g><circle cx="27" cy="25" r="10" fill="#fde047"/><g class="mc-wx-cloud"><path d="M23 49h28a10.5 10.5 0 0 0 1.1-20.9A14 14 0 0 0 25.2 25a11.5 11.5 0 0 0-2.2 24Z" fill="rgba(241,245,249,0.95)" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/></g></svg>';
+      return '';
     }
 
     function mcPolarToCartesian(cx, cy, r, angleDeg) {
@@ -6421,12 +6427,15 @@
           </td>
         `;
 
-        // Precip / Snow Cell
-        let pDisplay = '<span class="text-slate-400 dark:text-slate-600">-</span>';
-        if (h.snow_depth && h.snow_depth > 0) {
-          pDisplay = `<span class="inline-flex items-center gap-1 text-blue-500 dark:text-blue-400 font-bold"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 2v20m-7-17l14 14m0-14L5 19"/></svg><span>${h.snow_depth} см</span></span>`;
-        } else if (h.precip && h.precip >= 0.1) {
-          pDisplay = `<span class="inline-flex items-center gap-1 text-cyan-600 dark:text-cyan-400 font-bold"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg><span>${h.precip} мм</span></span>`;
+        // Hourly Precipitation Cell (actual hourly precip, NOT repeated ground snow depth)
+        let pDisplay = '<span class="text-slate-400 dark:text-slate-600">—</span>';
+        if (h.precip != null && Number(h.precip) >= 0.1) {
+          const pAmt = Number(h.precip).toFixed(1);
+          if (tNum <= 0 || (hWmoResolved >= 71 && hWmoResolved <= 86)) {
+            pDisplay = `<span class="inline-flex items-center gap-1 text-sky-600 dark:text-sky-300 font-semibold" title="Снег / осадки за час"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg><span>${pAmt} мм</span></span>`;
+          } else {
+            pDisplay = `<span class="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 font-semibold" title="Дождь за час"><svg class="w-2.5 h-2.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.6 5.6a8 8 0 1 1-11.2 0z"/></svg><span>${pAmt} мм</span></span>`;
+          }
         }
         synopticPrecipTd += `
           <td class="px-1.5 py-1.5 ${borderLeft} font-mono text-[10.5px] ${isNow ? 'bg-sky-50/40 dark:bg-sky-950/30' : ''}">
@@ -6558,9 +6567,34 @@
         else if (diff16 <= -1.5) trend16Text = `похолодание (${diff16.toFixed(1)}°)`;
       }
 
+      const heroWmo = (typeof resolveWmoCode === 'function')
+        ? resolveWmoCode(c.wmo, c.condition)
+        : (c.wmo != null ? Number(c.wmo) : 2);
+      const heroIsDay = (c.is_day === 0 || c.is_day === false) ? 0 : 1;
       const heroIconSvg = (typeof getMeteoIconSvg === 'function')
-        ? getMeteoIconSvg(c.wmo != null ? c.wmo : 2, c.is_day != null ? c.is_day : 1, 52)
+        ? getMeteoIconSvg(heroWmo, heroIsDay, 72)
         : '';
+      let heroSkyClass = 'hero-sky-cloudy';
+      if (heroWmo >= 95) heroSkyClass = 'hero-sky-storm';
+      else if ((heroWmo >= 71 && heroWmo <= 77) || heroWmo === 85 || heroWmo === 86 || heroWmo === 68 || heroWmo === 69) heroSkyClass = 'hero-sky-snow';
+      else if ((heroWmo >= 51 && heroWmo <= 67) || (heroWmo >= 80 && heroWmo <= 82)) heroSkyClass = 'hero-sky-precip';
+      else if (heroIsDay === 0) heroSkyClass = 'hero-sky-night';
+      else if (heroWmo === 0 || heroWmo === 1) heroSkyClass = 'hero-sky-clear';
+
+      const wGustNum = Number(c.wind_gusts || 0);
+      const uvNum = Number(c.uv_index || 0);
+      let weatherTip = 'Спокойная погода для дел и прогулок';
+      if (heroWmo >= 95) weatherTip = 'Гроза: лучше переждать непогоду в помещении';
+      else if (wGustNum >= 15) weatherTip = `Сильные порывы ветра до ${Math.round(wGustNum)} м/с`;
+      else if ((heroWmo >= 71 && heroWmo <= 77) || heroWmo === 85 || heroWmo === 86 || heroWmo === 68 || heroWmo === 69 || (tVal >= -2 && tVal <= 1 && Number(c.snow_depth_cm || 0) > 0)) {
+        weatherTip = 'Снег или гололедица — выбирайте нескользящую обувь';
+      } else if ((heroWmo >= 51 && heroWmo <= 67) || (heroWmo >= 80 && heroWmo <= 82) || Number(c.precip_24h || 0) >= 0.8) {
+        weatherTip = 'Ожидаются осадки — лучше взять зонт или капюшон';
+      } else if (tVal <= -15) weatherTip = 'Сильный мороз — одевайтесь многослойно и теплее';
+      else if (tVal >= 27) weatherTip = 'Жаркая погода — пейте больше воды и избегайте солнца днём';
+      else if (uvNum >= 6 && heroIsDay === 1) weatherTip = `Высокий УФ-индекс (${uvNum}) — пригодится защита от солнца`;
+      else if (heroWmo === 45 || heroWmo === 48) weatherTip = 'Туман — снижена видимость на дорогах';
+
       const isFavNow = (typeof getFavoriteCities === 'function') ? getFavoriteCities().includes(pureCity) : false;
       const isHourlyTable = (window.hourlyViewMode !== 'chart');
 
@@ -6568,7 +6602,7 @@
         <!-- ================= HUMAN-FIRST EDITORIAL WEATHER HUB: NOW + 16-DAY STRIP ================= -->
         <div class="flex flex-col lg:flex-row gap-4 items-stretch">
           <!-- LEFT: CLEAN CURRENT WEATHER CARD -->
-          <div id="weather-hero-card" class="w-full lg:w-[356px] shrink-0 glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div id="weather-hero-card" class="w-full lg:w-[362px] shrink-0 glass-card ${heroSkyClass} rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
             <div>
               <!-- City Header + Favorite + Quiet Source Line -->
               <div class="flex items-start justify-between gap-2">
@@ -6584,11 +6618,11 @@
                     <span id="station-badge-text" class="truncate">${c.data_source_type === 'METAR_FACT' ? `Факт METAR (${c.metar_icao || 'ICAO'}, ${c.metar_time || 'онлайн'})` : getCleanStationDisplay(c.station_name, d.city)}</span>
                   </div>
                 </div>
-                <div class="shrink-0 -mt-0.5 select-none" title="${c.condition || ''}">${heroIconSvg}</div>
+                <div class="shrink-0 -mt-1 -mr-1 select-none" title="${c.condition || ''}">${heroIconSvg}</div>
               </div>
 
               <!-- Primary Temperature & Condition -->
-              <div class="mt-3.5 flex items-end justify-between gap-3">
+              <div class="mt-3 flex items-end justify-between gap-3">
                 <div>
                   <div class="flex items-baseline">
                     <span id="current-temp" class="text-5xl font-bold weather-num text-slate-900 dark:text-white tracking-tight leading-none">${tSign}</span>
@@ -6603,9 +6637,15 @@
               </div>
 
               <!-- Quiet Climate Norm Row -->
-              <div class="mt-3 text-[11.5px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <div class="mt-3 text-[11.5px] text-slate-600 dark:text-slate-300 bg-white/75 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
                 <span>Норма (${normMonthName.toLowerCase()}): <strong class="weather-num text-slate-800 dark:text-slate-100">${normMonthVal}</strong></span>
                 <span class="font-medium weather-num ${anomDiff > 0 ? 'text-amber-700 dark:text-amber-300' : (anomDiff < 0 ? 'text-sky-700 dark:text-sky-300' : 'text-slate-600 dark:text-slate-300')}">${anomText.replace('В пределах климатической нормы ВМО', 'В норме')}</span>
+              </div>
+
+              <!-- Practical Daily Advice Line -->
+              <div class="mt-2 text-[11.5px] text-slate-700 dark:text-slate-300 flex items-center gap-1.5 px-1">
+                <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1"/></svg>
+                <span class="leading-snug">${weatherTip}</span>
               </div>
             </div>
 
@@ -6720,7 +6760,7 @@
                   ${synopticWindTd}
                 </tr>
                 <tr class="synoptic-row">
-                  <td class="sticky left-0 bg-white dark:bg-slate-900 z-10 px-3 py-2 text-left font-medium text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800">Осадки / снег</td>
+                  <td class="sticky left-0 bg-white dark:bg-slate-900 z-10 px-3 py-2 text-left font-medium text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800">Осадки за час</td>
                   ${synopticPrecipTd}
                 </tr>
                 <tr class="synoptic-row">
@@ -8475,6 +8515,9 @@
               <button onclick="switchArchiveSubView('summary')" id="sub-btn-summary" class="sub-tab-btn ${archiveSubView === 'summary' ? 'sub-tab-active' : 'sub-tab-inactive'}" title="Выборка по датам и статистический расчёт погодного саммари">
                 Выборка дат (Саммари)
               </button>
+              <a href="services.html?pkg=archive" onclick="if(window.trackMeteoGoal) window.trackMeteoGoal('archive_upsell_click', {city: typeof currentCity!=='undefined'?currentCity:'Москва'}); this.href='services.html?pkg=archive&city='+encodeURIComponent(typeof currentCity!=='undefined'?currentCity:'Москва');" class="sub-tab-btn !border-sky-300 dark:!border-sky-700 !bg-sky-50 dark:!bg-sky-950/50 !text-sky-700 dark:!text-sky-300 font-semibold no-underline">
+                Выгрузка Excel/PDF ↗
+              </a>
             </div>
           </div>
 
@@ -12557,13 +12600,22 @@
       const globMax = Math.max(...allMaxs);
       const globSpan = Math.max(1, globMax - globMin);
 
+      const ruDaysPlural = (n) => {
+        const abs = Math.abs(parseInt(n, 10) || 0) % 100;
+        const last = abs % 10;
+        if (abs >= 11 && abs <= 19) return `${n} дней`;
+        if (last === 1) return `${n} день`;
+        if (last >= 2 && last <= 4) return `${n} дня`;
+        return `${n} дней`;
+      };
+
       card.innerHTML = `
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/80 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800/80 text-xs">
           <div class="flex items-center space-x-2">
-            <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span class="font-extrabold text-sm text-slate-900 dark:text-white">ДЕТАЛЬНЫЙ ПРОГНОЗ ПО ДНЯМ (${daysCount} ДНЕЙ)</span>
+            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span class="font-bold text-sm text-slate-900 dark:text-white tracking-tight">Подробный прогноз на ${ruDaysPlural(daysCount)}</span>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-[10.5px] font-bold">ECMWF IFS 0.25° + АНСАМБЛЬ</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-[10.5px] font-semibold">ECMWF IFS 0.25° + ансамбль</span>
         </div>
         <div class="divide-y divide-slate-100 dark:divide-slate-800/70">
           ${daily.map((day, idx) => {
@@ -12598,22 +12650,24 @@
               }
             }
             const isToday = (idx === 0);
-            const iconSvg = (typeof getMeteoIconSvg === 'function') ? getMeteoIconSvg(day.wmo != null ? day.wmo : 2, 1, 32) : (day.icon || '');
+            const dayWmo = (typeof resolveWmoCode === 'function') ? resolveWmoCode(day.wmo, day.desc) : (day.wmo != null ? day.wmo : 2);
+            const iconSvg = (typeof getMeteoIconSvg === 'function') ? getMeteoIconSvg(dayWmo, 1, 36) : (day.icon || '');
 
             return `
-              <div onclick="openDayQuickModal(${idx})" class="py-3 px-2 sm:px-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex items-center justify-between gap-3 text-sm cursor-pointer">
+              <div onclick="openDayQuickModal(${idx})" class="py-2.5 px-2 sm:px-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex items-center justify-between gap-2 sm:gap-3 text-sm cursor-pointer">
                 <!-- Day and Date -->
-                <div class="w-28 sm:w-36 shrink-0 flex items-baseline">
-                  <span class="font-extrabold ${isToday ? 'text-sky-600 dark:text-sky-400' : 'text-slate-900 dark:text-slate-100'}">${day.day_name}</span>
-                  <span class="text-xs text-slate-400 ml-2 weather-num font-medium">${day.date_lbl}</span>
+                <div class="w-24 sm:w-32 shrink-0 flex items-baseline">
+                  <span class="font-bold ${isToday ? 'text-sky-700 dark:text-sky-400' : 'text-slate-900 dark:text-slate-100'}">${day.day_name}</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 ml-1.5 weather-num font-medium">${day.date_lbl}</span>
                 </div>
                 <!-- Weather Icon & Description -->
-                <div class="flex items-center space-x-2 text-xs text-slate-600 dark:text-slate-300 truncate flex-1">
+                <div class="flex items-center space-x-2 text-xs text-slate-600 dark:text-slate-300 truncate flex-1 min-w-0">
                   <div class="shrink-0 flex items-center justify-center">${iconSvg}</div>
                   <span class="truncate hidden md:inline font-medium text-slate-600 dark:text-slate-300 text-[12.5px]">${day.desc}</span>
                 </div>
-                <!-- Temperature Range with Thermal Bar & Precip -->
-                <div class="flex items-center space-x-3 text-xs shrink-0 select-none">
+                <!-- Wind & Temperature Range with Thermal Bar & Precip -->
+                <div class="flex items-center space-x-2.5 sm:space-x-3 text-xs shrink-0 select-none">
+                  <span class="hidden sm:inline w-11 text-right text-slate-500 dark:text-slate-400 font-mono text-[11px]">${day.wind != null ? day.wind + ' м/с' : ''}</span>
                   <span class="w-8 text-right text-slate-500 dark:text-slate-400 font-bold weather-num">${mn}</span>
                   <div class="w-24 sm:w-40 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800/80 overflow-hidden relative shadow-inner">
                     <div class="h-full rounded-full absolute" 
@@ -15016,10 +15070,18 @@
     const SBER_PHONE_RAW = '79803484053';
     const SBER_PHONE_FORMATTED = '+7 980 348-40-53';
 
-    function openDonationModal() {
+    function openDonationModal(presetAmount) {
       resetDonationModal();
+      const amt = parseInt(presetAmount, 10);
+      if (!isNaN(amt) && amt >= 50) {
+        setDonationVal(amt);
+      }
+      if (typeof window.trackMeteoGoal === 'function') {
+        window.trackMeteoGoal('donate_open', { amount: selectedDonationAmount });
+      }
       const m = document.getElementById('donation-modal');
       if (m) m.classList.remove('hidden');
+      if (typeof lockBodyScroll === 'function') lockBodyScroll(true);
     }
 
     function closeDonationModal() {
@@ -15095,6 +15157,9 @@
       if (s2Amt) {
         s2Amt.textContent = selectedDonationAmount > 0 ? selectedDonationAmount.toLocaleString('ru-RU') : 'любая сумма';
       }
+      if (typeof window.trackMeteoGoal === 'function') {
+        window.trackMeteoGoal('donate_sbp_step2', { amount: selectedDonationAmount });
+      }
 
 
     }
@@ -15124,6 +15189,9 @@
         const contactText = payerReceiptContact ? payerReceiptContact : 'не указан (привязан к СБП)';
         const msg = encodeURIComponent(`Здравствуйте, Данила Владимирович! Оплачен взнос на МетеоПортал: ${amtText}. Код операции: ${txCode}. Контакт для направления чека ФНС: ${contactText}.`);
         tgBtn.href = `https://t.me/Danila_Vladimirovich_Ru?text=${msg}`;
+      }
+      if (typeof window.trackMeteoGoal === 'function') {
+        window.trackMeteoGoal('donate_confirmed', { amount: selectedDonationAmount, tx: txCode });
       }
     }
 
@@ -15844,7 +15912,7 @@
           <!-- QR-Code for Mobile Scanning -->
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center space-y-2.5">
             <div class="p-2 bg-white rounded-xl shadow-md border border-slate-200">
-              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=https%3A%2F%2Fwww.sberbank.com%2Fsms%2Fpbp.html%3Fp%3D79803484053" alt="QR-код СБП СберБанк" class="w-40 h-40 object-contain rounded-lg" loading="lazy" decoding="async" />
+              <img src="sbp-qr.svg" alt="QR-код СБП СберБанк" class="w-40 h-40 object-contain rounded-lg bg-white p-1" />
             </div>
             <p class="text-[11px] text-slate-600 dark:text-slate-300">
               Отсканируйте камерой смартфона или приложением любого банка (Сбер, Т-Банк, ВТБ, Альфа) для быстрой оплаты по СБП
@@ -15994,14 +16062,14 @@
     </div>
   </div>
 
-  <!-- ================= COOKIE & 152-FZ COMPLIANCE BANNER (LEFT-ALIGNED, ZERO OVERLAP WITH SCROLL-TOP) ================= -->
-  <div id="cookie-notice" class="hidden fixed bottom-16 md:bottom-4 left-3 sm:left-4 right-3 sm:right-auto sm:max-w-sm z-40 py-2.5 px-3.5 rounded-xl border flex flex-col gap-2 text-xs">
-    <div class="text-slate-700 dark:text-slate-300 text-[11.5px] leading-snug">
-      Используем технические cookies для города и темы, а также Метрику по согласию. <button type="button" onclick="openPrivacyModal()" class="text-sky-700 dark:text-sky-400 hover:underline font-medium inline">Подробнее</button>.
+  <!-- ================= COOKIE & 152-FZ COMPLIANCE BANNER (SLIM, NON-INTRUSIVE) ================= -->
+  <div id="cookie-notice" class="hidden fixed bottom-16 md:bottom-3 left-2.5 right-2.5 sm:right-auto sm:left-3 sm:max-w-md z-40 py-2 px-3 rounded-xl border flex items-center justify-between gap-2.5 text-[11px]">
+    <div class="text-slate-600 dark:text-slate-300 leading-tight">
+      Cookies и Метрика по согласию. <button type="button" onclick="openPrivacyModal()" class="text-sky-700 dark:text-sky-400 hover:underline font-medium inline">152-ФЗ</button>
     </div>
-    <div class="flex items-center justify-end gap-1.5">
-      <button type="button" onclick="acceptTechnicalCookies()" class="btn-secondary text-[11px] py-1 px-2.5">Только техн.</button>
-      <button type="button" onclick="acceptAllCookies()" class="btn-primary text-[11px] py-1 px-3">Принять</button>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="acceptTechnicalCookies()" class="btn-secondary !min-h-[28px] !text-[11px] !py-1 !px-2">Техн.</button>
+      <button type="button" onclick="acceptAllCookies()" class="btn-primary !min-h-[28px] !text-[11px] !py-1 !px-2.5">Принять</button>
     </div>
   </div>
 
@@ -16270,43 +16338,10 @@
     };
 
     // =========================================================================
-    // TRAVELPAYOUTS PARTNER ENGINE WITH ERID (38-FZ)
+    // AFFILIATE PARTNER ENGINE (Managed via monetization.js with real ERID)
     // =========================================================================
-    const TRAVELPAYOUTS_CONFIG = {
-      enabled: false,
-      marker: '500100',
-      aviasalesUrl: 'https://aviasales.ru',
-      ostrovokUrl: 'https://ostrovok.ru',
-      erid: 'LjN8KXXXX'
-    };
-
-    window.renderTravelPartnerBox = function(city) {
-      if (!TRAVELPAYOUTS_CONFIG.enabled && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-        return '';
-      }
-      const cityName = city || 'выбранный регион';
-      return `
-        <div id="travel-partner-box" class="glass-card rounded-2xl p-4 sm:p-5 border border-sky-500/20 bg-slate-900/40 text-xs space-y-2.5 my-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center space-x-2">
-              <span class="text-base">✈️</span>
-              <span class="font-bold text-white text-sm">Планируете поездку в г. ${cityName}?</span>
-            </div>
-            <span class="text-[10px] text-slate-500 font-mono">Реклама · erid: ${TRAVELPAYOUTS_CONFIG.erid}</span>
-          </div>
-          <p class="text-slate-400 text-[11.5px] leading-relaxed">
-            Сравните предложения отелей, гостиниц и авиабилетов на ваши даты с гарантией лучших цен.
-          </p>
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <a href="${TRAVELPAYOUTS_CONFIG.aviasalesUrl}" target="_blank" rel="noopener sponsored" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">
-              Билеты в ${cityName} →
-            </a>
-            <a href="${TRAVELPAYOUTS_CONFIG.ostrovokUrl}" target="_blank" rel="noopener sponsored" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">
-              Отели в ${cityName} →
-            </a>
-          </div>
-        </div>
-      `;
+    window.renderTravelPartnerBox = function() {
+      return '';
     };
 
     // =========================================================================
@@ -16443,6 +16478,9 @@
       const out = document.getElementById('widget-code-output');
       if (!out) return;
       out.select();
+      if (typeof window.trackMeteoGoal === 'function') {
+        window.trackMeteoGoal('widget_copy', { city: currentCity || 'Москва' });
+      }
       navigator.clipboard.writeText(out.value).then(() => {
         const btnText = document.getElementById('copy-widget-btn-text');
         if (btnText) {
@@ -16456,6 +16494,7 @@
     };
 
 </script>
+<script src="monetization.js" defer></script>
 </body>
 
 </html>

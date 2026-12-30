@@ -712,6 +712,9 @@ html.light .glass {
 
   <link rel="stylesheet" href="meteo-theme.css">
   <script src="meteo_icons.js"></script>
+  <meta property="og:image" content="https://meteocenter-rf.github.io/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 </head>
 <body class="min-h-screen flex flex-col antialiased transition-colors duration-200 pb-20 md:pb-8">
 
@@ -720,10 +723,7 @@ html.light .glass {
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0 hover:opacity-90 transition" title="На главную страницу МетеоПортала">
         <div class="w-8 h-8 rounded-lg bg-[#006bb6] dark:bg-[#0284c7] flex items-center justify-center shrink-0">
-          <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9.5" cy="9.5" r="3.2" fill="#fbbf24" stroke="none"/>
-            <path d="M6.5 18.5h10.2a3.8 3.8 0 0 0 .5-7.55 5.2 5.2 0 0 0-9.95-1.45A3.5 3.5 0 0 0 6.5 18.5Z" fill="#ffffff" stroke="none"/>
-          </svg>
+          <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" aria-hidden="true"><circle cx="20.5" cy="11.5" r="5.2" fill="#fde047"/><path d="M8.5 23h14.3a4.1 4.1 0 0 0 .3-8.2 5.9 5.9 0 0 0-11.2-1.8 4.6 4.6 0 0 0-3.4 10Z" fill="#ffffff"/></svg>
         </div>
         <div class="leading-tight">
           <div class="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white">МетеоПортал</div>
@@ -737,6 +737,7 @@ html.light .glass {
         <a href="snow.html" class="site-nav-link site-nav-link-active" aria-current="page">Снег</a>
         <a href="models.html" class="site-nav-link">Модели</a>
         <a href="articles.html" class="site-nav-link">Журнал</a>
+        <a href="services.html" class="site-nav-link">Услуги</a>
       </nav>
 
       <div class="flex items-center gap-1.5 shrink-0">
@@ -1242,7 +1243,12 @@ html.light .glass {
 
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
     <!-- MOBILE BOTTOM NAVIGATION (5 ITEMS EQUAL GRID) -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0c1221]/95 backdrop-blur-lg border-t border-slate-200/90 dark:border-slate-800/90 px-2 py-1.5 bottom-nav-grid items-center text-[10px] font-semibold transition-colors shadow-2xl" style="padding-bottom: max(0.4rem, env(safe-area-inset-bottom));">
+    
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 my-5 space-y-4">
+    <div class="rsya-slot" data-meteo-rsya="inFeed" aria-label="Рекламный блок"></div>
+    <div data-meteo-monetize="subpage"></div>
+  </div>
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0c1221]/95 backdrop-blur-lg border-t border-slate-200/90 dark:border-slate-800/90 px-2 py-1.5 bottom-nav-grid items-center text-[10px] font-semibold transition-colors shadow-2xl" style="padding-bottom: max(0.4rem, env(safe-area-inset-bottom));">
     <a href="index.html" class="flex flex-col items-center py-1 px-1 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition active:scale-95">
       <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
       <span class="mt-1 tracking-tight">Город</span>
@@ -2879,6 +2885,7 @@ document.addEventListener('DOMContentLoaded', syncSubpageThemeButton);
   });
   setTimeout(initRussiaSnowMap, 500);
 </script>
+<script src="monetization.js" defer></script>
 </body>
 
 

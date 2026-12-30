@@ -78,9 +78,9 @@
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-lg bg-[#006bb6] dark:bg-[#0284c7] flex items-center justify-center text-white shrink-0">
-          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
-            <circle cx="9.5" cy="9.5" r="3.2" fill="#fbbf24"/>
-            <path d="M6.5 18.5h10.2a3.8 3.8 0 0 0 .5-7.55 5.2 5.2 0 0 0-9.95-1.45A3.5 3.5 0 0 0 6.5 18.5Z" fill="#ffffff"/>
+          <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" aria-hidden="true">
+            <circle cx="20.5" cy="11.5" r="5.2" fill="#fde047"/>
+            <path d="M8.5 23h14.3a4.1 4.1 0 0 0 .3-8.2 5.9 5.9 0 0 0-11.2-1.8 4.6 4.6 0 0 0-3.4 10Z" fill="#ffffff"/>
           </svg>
         </div>
         <div>
@@ -115,7 +115,7 @@
       <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ФАКТ (2м)</span>
-          <span id="temp-icon" class="text-base">⛅</span>
+          <span id="temp-icon" class="inline-flex items-center"></span>
         </div>
         <div class="flex items-baseline gap-1 my-0.5">
           <span id="metric-temp" class="text-2xl font-black tracking-tight text-sky-400 font-mono">+12.0°</span>
@@ -128,7 +128,7 @@
       <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ДАВЛЕНИЕ</span>
-          <span class="text-base">🧭</span>
+          <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 12l4-4M12 7v1.5"/></svg>
         </div>
         <div class="flex items-baseline gap-1 my-0.5">
           <span id="metric-press" class="text-2xl font-black tracking-tight text-emerald-400 font-mono">755</span>
@@ -154,7 +154,7 @@
       <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ТОЧКА РОСЫ</span>
-          <span class="text-base">💧</span>
+          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5C8.5 8.2 6.5 11.4 6.5 14a5.5 5.5 0 0 0 11 0c0-2.6-2-5.8-5.5-10.5Z"/></svg>
         </div>
         <div class="flex items-baseline gap-1 my-0.5">
           <span id="metric-dew" class="text-2xl font-black tracking-tight text-blue-400 font-mono">+11.6°</span>
@@ -167,7 +167,7 @@
       <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>БАЗА ОБЛАКОВ</span>
-          <span class="text-base">☁️</span>
+          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 18h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.3 9.2 4 4 0 0 0 6.5 18Z"/></svg>
         </div>
         <div class="flex items-baseline gap-1 my-0.5">
           <span id="metric-lcl" class="text-2xl font-black tracking-tight text-indigo-300 font-mono">50</span>
@@ -180,7 +180,7 @@
       <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ОСАДКИ (24ч)</span>
-          <span class="text-base">🌧</span>
+          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 14h11a3.5 3.5 0 0 0 .4-6.98 5 5 0 0 0-9.6-.7A3.5 3.5 0 0 0 6.5 14ZM9 17.5l-.8 2.5M12.5 17.5l-.8 2.5M16 17.5l-.8 2.5"/></svg>
         </div>
         <div class="flex items-baseline gap-1 my-0.5">
           <span id="metric-precip" class="text-2xl font-black tracking-tight text-indigo-400 font-mono">0.0</span>
@@ -697,7 +697,10 @@
 
       document.getElementById('metric-temp').textContent = `${tSign}${data.temp.toFixed(1)}°`;
       document.getElementById('metric-feel').textContent = `ощущ. ${fSign}${data.feel.toFixed(1)}°`;
-      document.getElementById('temp-icon').innerHTML = (typeof getMeteoIconSvg === 'function') ? getMeteoIconSvg(data.weather_code != null ? data.weather_code : (data.wmo != null ? data.wmo : 2), 1, 32) : (data.icon || '⛅');
+      const resolvedCardWmo = (typeof resolveWmoCode === 'function')
+        ? resolveWmoCode(data.weather_code != null ? data.weather_code : data.wmo, data.desc)
+        : (data.weather_code != null ? data.weather_code : (data.wmo != null ? data.wmo : 2));
+      document.getElementById('temp-icon').innerHTML = (typeof getMeteoIconSvg === 'function') ? getMeteoIconSvg(resolvedCardWmo, 1, 28) : '';
       document.getElementById('metric-weather-desc').textContent = data.desc;
 
       document.getElementById('metric-press').textContent = pressMmHg;
