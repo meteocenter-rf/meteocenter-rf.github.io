@@ -1,88 +1,124 @@
 /* ==========================================================================
-   МетеоПортал — Чистая человечная дизайн-система (Editorial Weather UI)
-   Принципы: ясность на уровне Gismeteo, минимум визуального шума,
-   ноль нейросетевых градиентов/размытий/неоновых обводок, WCAG AAA контраст.
+   МетеоПортал v3 — Liquid Frosted Glass & Living Retina Sky Design System
+   - True Apple-grade frosted translucent glassmorphism with specular hairlines
+   - Living multi-layer drifting volumetric clouds on EVERY page (GPU translate3d)
+   - Perfected Cyrillic optical typography: Inter (optical 14..32) + Onest + JetBrains Mono
+   - WCAG AAA readability & strict prefers-reduced-motion + Pause/Play support
    ========================================================================== */
 
 :root,
 html.light {
   color-scheme: light !important;
-  --font-sans: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* 60-30-10 Daylight Palette (Gismeteo / Editorial Weather Clarity) */
-  --bg-page: #f3f6fa;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f7f9fc;
-  --bg-muted: #edf2f7;
-  --bg-hover: #f1f5f9;
+  /* Sky fallback palette (before JS mounts #meteo-living-sky) */
+  --bg-page: #dcebfa;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-subtle: rgba(255, 255, 255, 0.56);
+  --bg-muted: rgba(226, 238, 250, 0.62);
+  --bg-hover: rgba(255, 255, 255, 0.86);
 
-  --border: #dfe6ee;
-  --border-strong: #c7d2df;
+  /* Specular frosted glass tokens */
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(244, 250, 255, 0.66) 100%);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 0 0 1px rgba(15, 38, 68, 0.07),
+    0 14px 36px -14px rgba(15, 38, 68, 0.14),
+    0 2px 8px -2px rgba(15, 38, 68, 0.05);
+  --glass-tile-bg: rgba(255, 255, 255, 0.56);
+  --glass-tile-border: rgba(255, 255, 255, 0.82);
+  --glass-tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 0 0 1px rgba(15, 38, 68, 0.055), 0 4px 12px -4px rgba(15, 38, 68, 0.06);
+  --glass-blur: blur(22px) saturate(175%);
 
-  --ink-primary: #111827;
-  --ink-secondary: #374151;
-  --ink-muted: #5a6678;
+  --border: rgba(15, 38, 68, 0.11);
+  --border-strong: rgba(15, 38, 68, 0.18);
 
-  --accent: #006bb6;
-  --accent-hover: #005694;
-  --accent-solid: #006bb6;
+  --ink-primary: #0f1c2e;
+  --ink-secondary: #2c3e55;
+  --ink-muted: #50637a;
+
+  --accent: #0066b3;
+  --accent-hover: #00508c;
+  --accent-solid: #0066b3;
   --accent-ink: #ffffff;
-  --accent-soft: #e9f4fc;
-  --accent-border: #b8ddf5;
+  --accent-soft: rgba(0, 102, 179, 0.11);
+  --accent-border: rgba(0, 102, 179, 0.28);
 
   --weekend: #be123c;
   --positive: #047857;
-  --positive-soft: #ecfdf5;
+  --positive-soft: rgba(16, 185, 129, 0.14);
   --warning: #b45309;
-  --warning-soft: #fffbeb;
+  --warning-soft: rgba(245, 158, 11, 0.14);
   --danger: #be123c;
-  --danger-soft: #fff1f2;
+  --danger-soft: rgba(244, 63, 94, 0.12);
 
-  --radius-card: 12px;
-  --radius-control: 8px;
+  /* Cloud SVG shading tokens (Light daylight sky) */
+  --cloud-top: #ffffff;
+  --cloud-mid: #f0f6fd;
+  --cloud-bot: #c6dcf2;
+
+  --radius-card: 18px;
+  --radius-control: 10px;
   --radius-pill: 9999px;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-popover: 0 8px 24px -4px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-card: var(--glass-shadow);
+  --shadow-popover: 0 18px 44px -10px rgba(15, 38, 68, 0.18), 0 2px 8px rgba(15, 38, 68, 0.06);
   --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-ui: 180ms;
+  --dur-ui: 220ms;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-page: #0c111b;
-  --bg-surface: #131b2b;
-  --bg-subtle: #182234;
-  --bg-muted: #1e2a40;
-  --bg-hover: #223049;
+  --bg-page: #07111f;
+  --bg-surface: rgba(16, 28, 46, 0.72);
+  --bg-subtle: rgba(24, 39, 62, 0.50);
+  --bg-muted: rgba(30, 48, 76, 0.56);
+  --bg-hover: rgba(38, 60, 92, 0.62);
 
-  --border: #243147;
-  --border-strong: #344663;
+  --glass-bg: linear-gradient(155deg, rgba(18, 32, 52, 0.74) 0%, rgba(10, 20, 35, 0.60) 100%);
+  --glass-border: rgba(186, 214, 245, 0.17);
+  --glass-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 18px 44px -14px rgba(1, 6, 16, 0.66),
+    0 2px 10px -2px rgba(1, 6, 16, 0.34);
+  --glass-tile-bg: rgba(26, 43, 68, 0.48);
+  --glass-tile-border: rgba(186, 214, 245, 0.13);
+  --glass-tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px -4px rgba(1, 6, 16, 0.36);
+  --glass-blur: blur(24px) saturate(155%);
 
-  --ink-primary: #f1f5f9;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #94a3b8;
+  --border: rgba(186, 214, 245, 0.14);
+  --border-strong: rgba(186, 214, 245, 0.24);
+
+  --ink-primary: #f1f6fc;
+  --ink-secondary: #d0dceb;
+  --ink-muted: #98aec8;
 
   --accent: #38bdf8;
   --accent-hover: #7dd3fc;
   --accent-solid: #0284c7;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(56, 189, 248, 0.12);
-  --accent-border: rgba(56, 189, 248, 0.30);
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --accent-border: rgba(56, 189, 248, 0.34);
 
   --weekend: #fb7185;
   --positive: #34d399;
-  --positive-soft: rgba(16, 185, 129, 0.12);
+  --positive-soft: rgba(16, 185, 129, 0.16);
   --warning: #fbbf24;
-  --warning-soft: rgba(245, 158, 11, 0.12);
+  --warning-soft: rgba(245, 158, 11, 0.16);
   --danger: #fb7185;
-  --danger-soft: rgba(244, 63, 94, 0.14);
+  --danger-soft: rgba(244, 63, 94, 0.18);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-popover: 0 12px 32px -4px rgba(0, 0, 0, 0.55);
+  --cloud-top: #7aa0c6;
+  --cloud-mid: #3a5778;
+  --cloud-bot: #16263c;
+
+  --shadow-card: var(--glass-shadow);
+  --shadow-popover: 0 18px 46px -8px rgba(0, 0, 0, 0.65);
 }
 
-/* ================= BASE & TYPOGRAPHY ================= */
+/* ================= BASE & OPTICAL CYRILLIC TYPOGRAPHY ================= */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -91,28 +127,45 @@ html {
   overflow-x: clip;
   width: 100%;
   scroll-padding-top: 4.5rem;
+  background-color: var(--bg-page);
 }
 
 body {
   font-family: var(--font-sans) !important;
-  background-color: var(--bg-page) !important;
+  font-optical-sizing: auto;
+  background-color: transparent !important;
   background-image: none !important;
   color: var(--ink-primary) !important;
-  letter-spacing: -0.008em;
-  line-height: 1.5;
+  letter-spacing: -0.011em;
+  line-height: 1.54;
   margin: 0;
   overflow-x: clip;
   max-width: 100vw;
   width: 100%;
+  position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sans);
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.22;
   font-weight: 700;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.hero-temp-display {
+  font-family: var(--font-display) !important;
+  font-size: clamp(3.15rem, 2.55rem + 1.5vw, 3.85rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.045em !important;
+  font-weight: 800 !important;
 }
 
 .weather-num, .tnum, .mc-num, [data-tabular], table td, table th {
@@ -125,81 +178,447 @@ h1, h2, h3, h4, h5, h6 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Remove all decorative AI blur blobs & glowing pulses across the site */
+/* Remove legacy blurry AI blobs */
 .blur-3xl,
 .blur-2xl {
   display: none !important;
 }
 
-/* Preserve pulse ONLY on loading skeletons */
 .animate-pulse:not(#initial-weather-skeleton):not(.skeleton-pulse) {
   animation: none !important;
 }
 
-/* Clean focus visibility */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* ================= SOLID TACTILE SURFACES (ZERO FAKE GLASS / ZERO WHITE OUTLINES) ================= */
+/* Keep main UI layers cleanly above the fixed living sky */
+header, main, footer, nav, .site-header {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= GLOBAL LIVING RETINA ATMOSPHERIC SKY ================= */
+.meteo-living-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.meteo-sky-gradient {
+  position: absolute;
+  inset: 0;
+  transition: background 900ms ease;
+  background: linear-gradient(180deg, #98c7ef 0%, #c8e3f9 44%, #eaf4fc 84%, #f4f9fe 100%);
+}
+
+/* Daylight Sky States */
+html.light .meteo-living-sky[data-sky="clear"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #74b2eb 0%, #acd4f6 42%, #e6f3fd 85%, #faf6ee 100%);
+}
+html.light .meteo-living-sky[data-sky="partly"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #95c4ee 0%, #c4e0f8 46%, #e7f2fb 86%, #f3f8fd 100%);
+}
+html.light .meteo-living-sky[data-sky="cloudy"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #b5c8dc 0%, #d2dfec 46%, #e8eff6 86%, #f2f6fa 100%);
+}
+html.light .meteo-living-sky[data-sky="rain"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #8ba8c7 0%, #b4c8dc 46%, #d9e4ef 86%, #eaf0f6 100%);
+}
+html.light .meteo-living-sky[data-sky="snow"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #bdd2e8 0%, #dae8f5 48%, #edf4fb 86%, #f6f9fd 100%);
+}
+html.light .meteo-living-sky[data-sky="storm"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #647b96 0%, #8ea4bc 46%, #bccad9 86%, #dce4ed 100%);
+}
+html.light .meteo-living-sky[data-sky="night"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #cad8ea 0%, #dde7f3 48%, #eef3f9 100%);
+}
+
+/* Dark / Night Sky States (calm slate-navy, zero neon purple slop) */
+html.dark .meteo-living-sky .meteo-sky-gradient {
+  background: linear-gradient(180deg, #071324 0%, #0e2038 46%, #142a46 86%, #0c1a2e 100%);
+}
+html.dark .meteo-living-sky[data-sky="clear"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #061428 0%, #0f2544 48%, #18365b 100%);
+}
+html.dark .meteo-living-sky[data-sky="cloudy"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #0c1624 0%, #152336 48%, #1c2e45 100%);
+}
+html.dark .meteo-living-sky[data-sky="rain"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #081321 0%, #112238 48%, #172d47 100%);
+}
+html.dark .meteo-living-sky[data-sky="snow"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #0d1c30 0%, #172d48 50%, #203957 100%);
+}
+html.dark .meteo-living-sky[data-sky="storm"] .meteo-sky-gradient {
+  background: linear-gradient(180deg, #070e18 0%, #0f1b2c 48%, #172538 100%);
+}
+
+/* Solar / Lunar Horizon Glow */
+.meteo-sky-sun-glow {
+  position: absolute;
+  top: -120px;
+  right: 8%;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  background: radial-gradient(circle, rgba(255, 248, 210, 0.72) 0%, rgba(254, 232, 148, 0.28) 38%, rgba(255, 248, 210, 0) 70%);
+}
+html.light .meteo-living-sky[data-sky="clear"] .meteo-sky-sun-glow,
+html.light .meteo-living-sky[data-sky="partly"] .meteo-sky-sun-glow {
+  opacity: 0.92;
+}
+html.dark .meteo-living-sky[data-sky="clear"] .meteo-sky-sun-glow,
+html.dark .meteo-living-sky[data-sky="night"] .meteo-sky-sun-glow,
+html.dark .meteo-living-sky[data-sky="partly"] .meteo-sky-sun-glow {
+  opacity: 0.42;
+  background: radial-gradient(circle, rgba(186, 224, 255, 0.34) 0%, rgba(125, 190, 245, 0.12) 42%, rgba(56, 189, 248, 0) 72%);
+}
+
+/* Crisp subtle starfield for Dark mode / Night */
+.meteo-sky-stars {
+  position: absolute;
+  inset: 0 0 42% 0;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  background-image:
+    radial-gradient(1.3px 1.3px at 12% 18%, rgba(241, 248, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 27% 32%, rgba(224, 242, 254, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 59% 28%, rgba(224, 242, 254, 0.55), transparent),
+    radial-gradient(1.4px 1.4px at 73% 16%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1.1px 1.1px at 88% 36%, rgba(224, 242, 254, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 19% 62%, rgba(241, 248, 255, 0.5), transparent),
+    radial-gradient(1.2px 1.2px at 66% 54%, rgba(241, 248, 255, 0.45), transparent),
+    radial-gradient(1.6px 1.6px at 82% 68%, rgba(255, 255, 255, 0.55), transparent);
+}
+html.dark .meteo-living-sky[data-sky="clear"] .meteo-sky-stars,
+html.dark .meteo-living-sky[data-sky="night"] .meteo-sky-stars,
+html.dark .meteo-living-sky[data-sky="partly"] .meteo-sky-stars {
+  opacity: 0.9;
+}
+
+/* 3 Seamless Twin-Tile Drifting Volumetric Cloud Strata */
+.meteo-sky-layer {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  display: flex;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.meteo-cloud-tile {
+  width: 50%;
+  flex-shrink: 0;
+  height: 100%;
+}
+.meteo-cloud-tile svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.meteo-sky-layer-far {
+  top: 2%;
+  height: 44%;
+  opacity: 0.72;
+}
+.meteo-sky-layer-mid {
+  top: 22%;
+  height: 52%;
+  opacity: 0.86;
+}
+.meteo-sky-layer-near {
+  bottom: 0;
+  height: 46%;
+  opacity: 0.62;
+}
+
+html.dark .meteo-sky-layer-far { opacity: 0.28; }
+html.dark .meteo-sky-layer-mid { opacity: 0.40; }
+html.dark .meteo-sky-layer-near { opacity: 0.30; }
+
+.meteo-living-sky[data-sky="clear"] .meteo-sky-layer-far { opacity: 0.42; }
+.meteo-living-sky[data-sky="clear"] .meteo-sky-layer-mid { opacity: 0.34; }
+.meteo-living-sky[data-sky="clear"] .meteo-sky-layer-near { opacity: 0.22; }
+.meteo-living-sky[data-sky="cloudy"] .meteo-sky-layer-mid,
+.meteo-living-sky[data-sky="rain"] .meteo-sky-layer-mid { opacity: 0.94; }
+html.dark .meteo-living-sky[data-sky="cloudy"] .meteo-sky-layer-mid,
+html.dark .meteo-living-sky[data-sky="rain"] .meteo-sky-layer-mid { opacity: 0.48; }
+
+/* Subtle atmospheric snowfall / rain overlay */
+.meteo-sky-precip {
+  position: absolute;
+  inset: -40px 0 0 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.meteo-living-sky[data-sky="snow"] .meteo-sky-precip {
+  opacity: 0.78;
+  background-image:
+    radial-gradient(2px 2px at 14% 12%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(2.5px 2.5px at 38% 36%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.8px 1.8px at 62% 20%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2.4px 2.4px at 84% 58%, rgba(255, 255, 255, 0.76), transparent),
+    radial-gradient(1.6px 1.6px at 26% 74%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(2.2px 2.2px at 72% 82%, rgba(255, 255, 255, 0.78), transparent);
+  background-size: 420px 420px;
+}
+.meteo-living-sky[data-sky="rain"] .meteo-sky-precip,
+.meteo-living-sky[data-sky="storm"] .meteo-sky-precip {
+  opacity: 0.24;
+  background-image: repeating-linear-gradient(
+    -74deg,
+    transparent 0 28px,
+    rgba(255, 255, 255, 0.48) 28px 29px,
+    transparent 29px 68px
+  );
+  background-size: 240px 240px;
+}
+html.dark .meteo-living-sky[data-sky="rain"] .meteo-sky-precip,
+html.dark .meteo-living-sky[data-sky="storm"] .meteo-sky-precip {
+  opacity: 0.14;
+}
+
+/* Living GPU Animations (STRICT prefers-reduced-motion opt-in + Pause control) */
+@keyframes meteoCloudDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes meteoCloudFloatF {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(1.6px, -0.7px, 0); }
+}
+@keyframes meteoCloudFloatR {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-1.5px, 0.5px, 0); }
+}
+@keyframes meteoSunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes meteoStarTwinkle {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.82); }
+}
+@keyframes meteoRainFall {
+  0% { opacity: 0; transform: translate3d(0, -3.5px, 0); }
+  25% { opacity: 1; }
+  80% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(-2px, 5px, 0); }
+}
+@keyframes meteoSnowDrift {
+  0% { opacity: 0; transform: translate3d(-0.8px, -3px, 0) rotate(0deg); }
+  25% { opacity: 1; }
+  75% { opacity: 0.92; transform: translate3d(1px, 2.2px, 0) rotate(35deg); }
+  100% { opacity: 0; transform: translate3d(-0.5px, 5px, 0) rotate(60deg); }
+}
+@keyframes meteoFogGlide {
+  0%, 100% { transform: translate3d(-1.4px, 0, 0); opacity: 0.72; }
+  50% { transform: translate3d(1.6px, 0, 0); opacity: 1; }
+}
+@keyframes meteoBoltBreath {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 1; }
+}
+@keyframes meteoSnowOverlay {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(40px, 420px, 0); }
+}
+@keyframes meteoRainOverlay {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-60px, 240px, 0); }
+}
+
+/* SVG transform origin fix for living icon sub-elements */
+.mc-icon-svg .mc-sun-rays,
+.mc-icon-svg .mc-star-twinkle,
+.mc-icon-svg .mc-snow-flake,
+.mc-icon-svg .mc-rain-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mc-d1 { animation-delay: 0s !important; }
+.mc-d2 { animation-delay: 0.45s !important; }
+.mc-d3 { animation-delay: 0.9s !important; }
+.mc-d4 { animation-delay: 1.3s !important; }
+.mc-d5 { animation-delay: 1.7s !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .meteo-sky-layer-far { animation: meteoCloudDrift 120s linear infinite; }
+  .meteo-sky-layer-mid { animation: meteoCloudDrift 78s linear infinite; }
+  .meteo-sky-layer-near { animation: meteoCloudDrift 52s linear infinite; }
+  .meteo-living-sky[data-sky="snow"] .meteo-sky-precip { animation: meteoSnowOverlay 22s linear infinite; }
+  .meteo-living-sky[data-sky="rain"] .meteo-sky-precip,
+  .meteo-living-sky[data-sky="storm"] .meteo-sky-precip { animation: meteoRainOverlay 1.6s linear infinite; }
+
+  .mc-icon-svg .mc-cloud-front { animation: meteoCloudFloatF 6.8s ease-in-out infinite; }
+  .mc-icon-svg .mc-cloud-rear  { animation: meteoCloudFloatR 8.2s ease-in-out infinite; }
+  .mc-icon-svg .mc-sun-rays    { animation: meteoSunSpin 34s linear infinite; }
+  .mc-icon-svg .mc-star-twinkle { animation: meteoStarTwinkle 3.8s ease-in-out infinite; }
+  .mc-icon-svg .mc-rain-drop   { animation: meteoRainFall 1.9s ease-in infinite; }
+  .mc-icon-svg .mc-snow-flake  { animation: meteoSnowDrift 3.6s ease-in-out infinite; }
+  .mc-icon-svg .mc-fog-band    { animation: meteoFogGlide 5.6s ease-in-out infinite; }
+  .mc-icon-svg .mc-bolt-glow   { animation: meteoBoltBreath 3.2s ease-in-out infinite; }
+}
+
+/* User-initiated pause button (WCAG 2.2.2) */
+html.meteo-motion-paused .meteo-sky-layer,
+html.meteo-motion-paused .meteo-sky-precip,
+html.meteo-motion-paused .mc-icon-svg .mc-cloud-front,
+html.meteo-motion-paused .mc-icon-svg .mc-cloud-rear,
+html.meteo-motion-paused .mc-icon-svg .mc-sun-rays,
+html.meteo-motion-paused .mc-icon-svg .mc-star-twinkle,
+html.meteo-motion-paused .mc-icon-svg .mc-rain-drop,
+html.meteo-motion-paused .mc-icon-svg .mc-snow-flake,
+html.meteo-motion-paused .mc-icon-svg .mc-fog-band,
+html.meteo-motion-paused .mc-icon-svg .mc-bolt-glow {
+  animation-play-state: paused !important;
+}
+
+/* ================= PREMIUM FROSTED TRANSLUCENT GLASS SURFACES ================= */
 .glass,
 .glass-card,
 .glass-panel,
 .mc-glass-card,
 .meteo-card,
+.monetize-card,
+.article-card,
 html.dark .glass,
 html.dark .glass-card,
 html.dark .glass-panel,
 html.dark .mc-glass-card,
 html.dark .meteo-card,
+html.dark .monetize-card,
+html.dark .article-card,
 html.light .glass,
 html.light .glass-card,
 html.light .glass-panel,
 html.light .mc-glass-card,
-html.light .meteo-card {
-  background: var(--bg-surface) !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid var(--border) !important;
+html.light .meteo-card,
+html.light .monetize-card,
+html.light .article-card {
+  background: var(--glass-bg) !important;
+  background-image: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--glass-border) !important;
   outline: none !important;
-  box-shadow: var(--shadow-card) !important;
+  box-shadow: var(--glass-shadow) !important;
   color: var(--ink-primary);
 }
 
-.glass-card:hover,
-.mc-glass-card:hover,
-html.dark .glass-card:hover,
-html.dark .mc-glass-card:hover,
-html.light .glass-card:hover,
-html.light .mc-glass-card:hover {
-  transform: none !important;
-  border-color: var(--border) !important;
-  box-shadow: var(--shadow-card) !important;
+/* Level-3 nested frosted glass tiles & pills */
+.glass-tile {
+  background: var(--glass-tile-bg) !important;
+  backdrop-filter: blur(14px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+  border: 1px solid var(--glass-tile-border) !important;
+  box-shadow: var(--glass-tile-shadow) !important;
+}
+.glass-pill {
+  background: var(--glass-tile-bg) !important;
+  border: 1px solid var(--glass-tile-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 0 0 1px rgba(15, 38, 68, 0.05) !important;
+}
+html.dark .glass-pill {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(186, 214, 245, 0.09) !important;
 }
 
-/* Interactive cards explicitly marked clickable get gentle border highlight */
+.glass-tile-interactive,
 .interactive-card,
 .article-card {
-  transition: border-color var(--dur-ui) var(--ease-ui), background-color var(--dur-ui) var(--ease-ui);
+  transition:
+    transform var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui),
+    background-color var(--dur-ui) var(--ease-ui),
+    box-shadow var(--dur-ui) var(--ease-ui);
 }
+.glass-tile-interactive:hover,
 .interactive-card:hover,
 .article-card:hover {
-  border-color: var(--border-strong) !important;
+  transform: translateY(-2px);
+  border-color: var(--accent-border) !important;
 }
 
-/* ================= TOP HEADER (CLEAN GISMETEO-STYLE CHROME) ================= */
+/* ================= ATMOSPHERIC FROSTED HERO WASHES (TRANSLUCENT!) ================= */
+.hero-sky-clear {
+  background: linear-gradient(155deg, rgba(255, 251, 235, 0.80) 0%, rgba(255, 255, 255, 0.62) 64%) !important;
+}
+html.dark .hero-sky-clear {
+  background: linear-gradient(155deg, rgba(30, 46, 68, 0.72) 0%, rgba(14, 26, 44, 0.58) 64%) !important;
+}
+.hero-sky-cloudy {
+  background: linear-gradient(155deg, rgba(240, 247, 255, 0.78) 0%, rgba(255, 255, 255, 0.62) 64%) !important;
+}
+html.dark .hero-sky-cloudy {
+  background: linear-gradient(155deg, rgba(22, 36, 56, 0.74) 0%, rgba(12, 22, 38, 0.58) 64%) !important;
+}
+.hero-sky-precip {
+  background: linear-gradient(155deg, rgba(226, 241, 254, 0.78) 0%, rgba(248, 252, 255, 0.62) 64%) !important;
+}
+html.dark .hero-sky-precip {
+  background: linear-gradient(155deg, rgba(16, 37, 62, 0.76) 0%, rgba(10, 22, 38, 0.60) 64%) !important;
+}
+.hero-sky-snow {
+  background: linear-gradient(155deg, rgba(235, 246, 255, 0.82) 0%, rgba(255, 255, 255, 0.64) 64%) !important;
+}
+html.dark .hero-sky-snow {
+  background: linear-gradient(155deg, rgba(20, 42, 68, 0.74) 0%, rgba(12, 24, 42, 0.58) 64%) !important;
+}
+.hero-sky-storm {
+  background: linear-gradient(155deg, rgba(220, 232, 244, 0.80) 0%, rgba(245, 249, 253, 0.64) 64%) !important;
+}
+html.dark .hero-sky-storm {
+  background: linear-gradient(155deg, rgba(20, 30, 48, 0.80) 0%, rgba(10, 18, 32, 0.66) 64%) !important;
+}
+.hero-sky-night {
+  background: linear-gradient(155deg, rgba(234, 242, 252, 0.78) 0%, rgba(255, 255, 255, 0.62) 64%) !important;
+}
+html.dark .hero-sky-night {
+  background: linear-gradient(155deg, rgba(15, 28, 49, 0.76) 0%, rgba(9, 18, 34, 0.60) 64%) !important;
+}
+
+/* ================= FROSTED HEADER, TABS & FOOTER ================= */
 header.site-header,
 header.glass {
-  background: var(--bg-surface) !important;
+  background: rgba(255, 255, 255, 0.70) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow: 0 1px 0 rgba(15, 38, 68, 0.08), 0 8px 24px -16px rgba(15, 38, 68, 0.16) !important;
   border-radius: 0 !important;
 }
+html.dark header.site-header,
+html.dark header.glass {
+  background: rgba(10, 20, 34, 0.68) !important;
+  border-bottom: 1px solid rgba(186, 214, 245, 0.14) !important;
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.65) !important;
+}
 
-/* Flat clean navigation links instead of heavy boxed buttons */
+footer.site-footer,
+footer {
+  background: rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+  border-top: 1px solid var(--glass-border) !important;
+}
+html.dark footer.site-footer,
+html.dark footer {
+  background: rgba(10, 20, 34, 0.62) !important;
+  border-top: 1px solid rgba(186, 214, 245, 0.14) !important;
+}
+
+/* Flat clean navigation links */
 .site-nav-link {
   display: inline-flex;
   align-items: center;
@@ -220,13 +639,13 @@ header.glass {
   background-color: var(--bg-hover);
 }
 .site-nav-link[aria-current="page"],
-.site-nav-link.is-active {
+.site-nav-link.is-active,
+.site-nav-link-active {
   color: var(--accent) !important;
   font-weight: 600;
   background-color: var(--accent-soft);
 }
 
-/* Clean subtle icon actions in header */
 .header-icon-btn {
   display: inline-flex;
   align-items: center;
@@ -252,7 +671,7 @@ header.glass {
 .header-icon-btn-bordered,
 html.light .header-icon-btn-bordered,
 html.dark .header-icon-btn-bordered {
-  background-color: var(--bg-subtle) !important;
+  background-color: var(--glass-tile-bg) !important;
   border: 1px solid var(--border) !important;
   color: var(--ink-secondary) !important;
 }
@@ -264,7 +683,6 @@ html.dark .header-icon-btn-bordered:hover {
   color: var(--ink-primary) !important;
 }
 
-/* Override legacy .nav-btn on subpages for calm unified look */
 .nav-btn,
 html.light .nav-btn,
 html.dark .nav-btn {
@@ -301,40 +719,6 @@ html.dark .nav-btn-active {
   color: var(--accent) !important;
   border-color: transparent !important;
   font-weight: 600 !important;
-  box-shadow: none !important;
-}
-.nav-btn-active svg,
-html.light .nav-btn-active svg,
-html.dark .nav-btn-active svg {
-  color: var(--accent) !important;
-}
-.nav-btn-donate,
-html.light .nav-btn-donate,
-html.dark .nav-btn-donate {
-  color: var(--ink-secondary) !important;
-  background: transparent !important;
-  border-color: transparent !important;
-}
-.nav-btn-donate:hover,
-html.light .nav-btn-donate:hover,
-html.dark .nav-btn-donate:hover {
-  color: var(--danger) !important;
-  background: var(--danger-soft) !important;
-  border-color: transparent !important;
-}
-.nav-btn-theme,
-html.light .nav-btn-theme,
-html.dark .nav-btn-theme {
-  background: var(--bg-subtle) !important;
-  color: var(--ink-primary) !important;
-  border: 1px solid var(--border) !important;
-  box-shadow: none !important;
-}
-.nav-btn-theme:hover,
-html.light .nav-btn-theme:hover,
-html.dark .nav-btn-theme:hover {
-  background: var(--bg-hover) !important;
-  border-color: var(--border-strong) !important;
 }
 
 /* ================= INLINE HEADER SEARCH ================= */
@@ -348,36 +732,36 @@ html.dark .nav-btn-theme:hover {
 }
 .header-search-input {
   width: 100%;
-  height: 38px;
+  min-height: 38px;
   padding: 0 2.15rem 0 2.25rem;
   border-radius: var(--radius-control) !important;
   border: 1px solid var(--border-strong) !important;
-  background-color: var(--bg-subtle) !important;
+  background-color: var(--glass-tile-bg) !important;
   color: var(--ink-primary) !important;
   font-size: 0.875rem;
   font-weight: 500;
-  box-shadow: none !important;
+  box-shadow: inset 0 1px 2px rgba(15, 38, 68, 0.05) !important;
   transition: border-color var(--dur-ui) var(--ease-ui), background-color var(--dur-ui) var(--ease-ui), box-shadow var(--dur-ui) var(--ease-ui);
 }
-.header-search-input::placeholder {
-  color: var(--ink-muted);
-  font-weight: 400;
-}
+.header-search-input::placeholder { color: var(--ink-muted); font-weight: 400; }
 .header-search-input:focus {
-  background-color: var(--bg-surface) !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 3px var(--accent-soft) !important;
   outline: none !important;
 }
+html.dark .header-search-input:focus {
+  background-color: rgba(18, 32, 52, 0.92) !important;
+}
 
-/* ================= QUICK CITY LINKS BAR (QUIET, ZERO PILL NOISE) ================= */
+/* ================= QUICK CITY LINKS BAR ================= */
 .city-quick-bar {
   display: flex;
   align-items: center;
   gap: 0.25rem;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 0.25rem 0;
+  padding: 0.2rem 0;
 }
 .city-quick-bar::-webkit-scrollbar { display: none; }
 
@@ -389,7 +773,7 @@ html.dark .station-chip {
   align-items: center;
   gap: 0.3rem;
   min-height: 30px;
-  padding: 0.22rem 0.65rem;
+  padding: 0.22rem 0.68rem;
   font-size: 0.8125rem;
   font-weight: 500;
   border-radius: var(--radius-pill);
@@ -405,25 +789,23 @@ html.dark .station-chip {
 .station-chip:hover,
 html.light .station-chip:hover,
 html.dark .station-chip:hover {
-  background: var(--bg-muted) !important;
+  background: var(--glass-tile-bg) !important;
   color: var(--ink-primary) !important;
-  border-color: transparent !important;
-  transform: none !important;
-  box-shadow: none !important;
 }
 .station-chip-accent,
 html.light .station-chip-accent,
 html.dark .station-chip-accent {
-  background: var(--accent-soft) !important;
+  background: var(--glass-tile-bg) !important;
   color: var(--accent) !important;
-  border-color: transparent !important;
+  border-color: var(--glass-tile-border) !important;
+  box-shadow: var(--glass-tile-shadow) !important;
   font-weight: 600 !important;
 }
 
-/* ================= GISMETEO-STYLE SINGLE HORIZON TAB BAR ================= */
+/* ================= FROSTED SINGLE HORIZON TAB BAR ================= */
 .meteo-tabs-shell {
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  background: transparent;
   position: relative;
 }
 .meteo-tabs-list {
@@ -455,8 +837,6 @@ html.dark .tab-btn {
   background: transparent !important;
   color: var(--ink-secondary) !important;
   box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
   cursor: pointer;
   white-space: nowrap;
   scroll-snap-align: start;
@@ -468,10 +848,9 @@ html.dark .tab-btn {
 html.light .tab-btn:hover,
 html.dark .tab-btn:hover {
   color: var(--ink-primary) !important;
-  background: var(--bg-subtle) !important;
-  transform: none !important;
-  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.36) !important;
 }
+html.dark .tab-btn:hover { background: rgba(255, 255, 255, 0.05) !important; }
 .tab-btn.tab-active,
 .tab-btn[aria-selected="true"],
 html.light .tab-btn.tab-active,
@@ -480,18 +859,8 @@ html.dark .tab-btn.tab-active,
 html.dark .tab-btn[aria-selected="true"] {
   color: var(--accent) !important;
   background: transparent !important;
-  border: none !important;
   font-weight: 600 !important;
-  transform: none !important;
-  box-shadow: none !important;
 }
-.tab-btn.tab-active *,
-.tab-btn[aria-selected="true"] *,
-html.light .tab-btn.tab-active *,
-html.dark .tab-btn.tab-active * {
-  color: var(--accent) !important;
-}
-/* Accessible non-color underline indicator (WCAG 1.4.1 & Forced Colors Mode safe) */
 .tab-btn.tab-active::after,
 .tab-btn[aria-selected="true"]::after {
   content: "";
@@ -503,7 +872,7 @@ html.dark .tab-btn.tab-active * {
   border-radius: 2px 2px 0 0;
 }
 
-/* ================= CLEAN SEGMENTED CONTROL (INLINE TOGGLES) ================= */
+/* ================= SEGMENTED CONTROL & BUTTONS ================= */
 .seg-control {
   display: inline-flex;
   align-items: center;
@@ -519,7 +888,7 @@ html.dark .tab-btn.tab-active * {
   gap: 0.35rem;
   min-height: 30px;
   padding: 0.25rem 0.7rem;
-  border-radius: 6px;
+  border-radius: 7px;
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -529,18 +898,21 @@ html.dark .tab-btn.tab-active * {
   white-space: nowrap;
   transition: background-color var(--dur-ui) var(--ease-ui), color var(--dur-ui) var(--ease-ui);
 }
-.seg-btn:hover {
-  color: var(--ink-primary);
-}
+.seg-btn:hover { color: var(--ink-primary); }
 .seg-btn.is-active,
+.seg-btn.seg-btn-active,
 .seg-btn[aria-pressed="true"] {
-  background: var(--bg-surface) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
   color: var(--ink-primary) !important;
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(15, 38, 68, 0.10);
+}
+html.dark .seg-btn.is-active,
+html.dark .seg-btn.seg-btn-active,
+html.dark .seg-btn[aria-pressed="true"] {
+  background: rgba(40, 62, 94, 0.92) !important;
 }
 
-/* ================= PRIMARY & SECONDARY BUTTONS ================= */
 .btn-primary,
 html.light .btn-primary,
 html.dark .btn-primary {
@@ -553,24 +925,21 @@ html.dark .btn-primary {
   border-radius: var(--radius-control) !important;
   background-color: var(--accent-solid) !important;
   color: #ffffff !important;
-  border: 1px solid var(--accent-solid) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   font-size: 0.84rem;
   font-weight: 600;
-  box-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px -4px rgba(0, 102, 179, 0.45) !important;
   cursor: pointer;
-  transition: background-color var(--dur-ui) var(--ease-ui) !important;
+  transition: background-color var(--dur-ui) var(--ease-ui), transform var(--dur-ui) var(--ease-ui) !important;
 }
 .btn-primary *,
 html.light .btn-primary *,
-html.dark .btn-primary * {
-  color: #ffffff !important;
-}
+html.dark .btn-primary * { color: #ffffff !important; }
 .btn-primary:hover,
 html.light .btn-primary:hover,
 html.dark .btn-primary:hover {
   background-color: var(--accent-hover) !important;
-  border-color: var(--accent-hover) !important;
-  transform: none !important;
+  transform: translateY(-1px);
 }
 
 .btn-secondary,
@@ -583,9 +952,9 @@ html.dark .btn-secondary {
   min-height: 34px;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-control);
-  background-color: var(--bg-subtle) !important;
+  background: var(--glass-tile-bg) !important;
   color: var(--ink-secondary) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--border-strong) !important;
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -594,9 +963,9 @@ html.dark .btn-secondary {
 .btn-secondary:hover,
 html.light .btn-secondary:hover,
 html.dark .btn-secondary:hover {
-  background-color: var(--bg-hover) !important;
+  background: var(--bg-hover) !important;
   color: var(--ink-primary) !important;
-  border-color: var(--border-strong) !important;
+  border-color: var(--accent-border) !important;
 }
 
 /* ================= STICKY WEATHER RIBBON ================= */
@@ -606,13 +975,19 @@ html.dark .btn-secondary:hover {
   left: 0;
   right: 0;
   z-index: 45;
-  background: var(--bg-surface) !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  box-shadow: 0 4px 20px -6px rgba(15, 38, 68, 0.14) !important;
   transform: translateY(-100%);
   opacity: 0;
   pointer-events: none;
   transition: transform 220ms var(--ease-ui), opacity 200ms ease;
+}
+html.dark #sticky-ribbon {
+  background: rgba(10, 20, 34, 0.74) !important;
+  border-bottom: 1px solid rgba(186, 214, 245, 0.16) !important;
 }
 #sticky-ribbon.hud-visible {
   transform: translateY(0);
@@ -620,7 +995,7 @@ html.dark .btn-secondary:hover {
   pointer-events: auto;
 }
 
-/* ================= ARCHIVE SUB-TABS & STATUS BADGES ================= */
+/* ================= ARCHIVE SUB-TABS & BADGES ================= */
 .sub-tab-btn {
   padding: 0.4rem 0.75rem;
   font-size: 0.8rem;
@@ -629,14 +1004,11 @@ html.dark .btn-secondary:hover {
   cursor: pointer;
   white-space: nowrap;
   border: 1px solid var(--border);
-  background: var(--bg-subtle);
+  background: var(--glass-tile-bg);
   color: var(--ink-secondary);
   transition: background-color var(--dur-ui) var(--ease-ui), color var(--dur-ui) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui);
 }
-.sub-tab-btn:hover {
-  background: var(--bg-hover);
-  color: var(--ink-primary);
-}
+.sub-tab-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
 .sub-tab-active,
 html.light .sub-tab-active,
 html.dark .sub-tab-active {
@@ -644,18 +1016,15 @@ html.dark .sub-tab-active {
   color: #ffffff !important;
   border-color: var(--accent-solid) !important;
   font-weight: 600 !important;
-  box-shadow: none !important;
 }
 .sub-tab-inactive,
 html.light .sub-tab-inactive,
 html.dark .sub-tab-inactive {
-  background: var(--bg-subtle) !important;
+  background: var(--glass-tile-bg) !important;
   color: var(--ink-secondary) !important;
   border-color: var(--border) !important;
-  box-shadow: none !important;
 }
 
-/* Calm archive row status badges (no blinding solid white pills in dark mode!) */
 .status-badge-obs,
 html.light .status-badge-obs,
 html.dark .status-badge-obs {
@@ -667,7 +1036,6 @@ html.dark .status-badge-obs {
   white-space: nowrap;
   background: var(--positive-soft) !important;
   color: var(--positive) !important;
-  border: 1px solid transparent !important;
 }
 .status-badge-reanalysis,
 html.light .status-badge-reanalysis,
@@ -691,19 +1059,23 @@ html.dark .status-badge-gap {
   font-size: 0.7rem;
   font-weight: 500;
   white-space: nowrap;
-  background: transparent !important;
   color: var(--ink-muted) !important;
   border: 1px dashed var(--border-strong) !important;
 }
 
-/* ================= DROPDOWNS & MODALS ================= */
+/* ================= DROPDOWNS & FROSTED MODALS ================= */
 .dropdown-panel,
 html.light .dropdown-panel,
 html.dark .dropdown-panel {
-  background: var(--bg-surface) !important;
-  border: 1px solid var(--border-strong) !important;
-  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
   box-shadow: var(--shadow-popover) !important;
+}
+html.dark .dropdown-panel {
+  background: rgba(14, 26, 44, 0.86) !important;
 }
 .dropdown-item,
 html.light .dropdown-item,
@@ -724,10 +1096,10 @@ html.dark .dropdown-item {
 .dropdown-item:hover,
 html.light .dropdown-item:hover,
 html.dark .dropdown-item:hover {
-  background: var(--bg-hover) !important;
-  color: var(--ink-primary) !important;
+  background: var(--accent-soft) !important;
 }
 
+/* Scoped modal hidden ONLY (never override Tailwind responsive utilities!) */
 .modal-backdrop.hidden,
 html.light .modal-backdrop.hidden,
 html.dark .modal-backdrop.hidden {
@@ -739,9 +1111,9 @@ html.light .modal-backdrop,
 html.dark .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.48) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: rgba(15, 30, 52, 0.36) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
   z-index: 100;
   display: flex;
   align-items: center;
@@ -749,14 +1121,16 @@ html.dark .modal-backdrop {
   padding: 1rem;
 }
 html.dark .modal-backdrop {
-  background: rgba(2, 6, 23, 0.72) !important;
+  background: rgba(2, 8, 20, 0.62) !important;
 }
 .modal-card,
 html.light .modal-card,
 html.dark .modal-card {
-  background: var(--bg-surface) !important;
-  border: 1px solid var(--border-strong) !important;
-  border-radius: 14px !important;
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(28px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 20px !important;
   color: var(--ink-primary) !important;
   box-shadow: var(--shadow-popover) !important;
   max-width: 44rem;
@@ -765,148 +1139,118 @@ html.dark .modal-card {
   overflow-y: auto;
 }
 
-/* ================= SUBTLE ATMOSPHERIC HERO WASHES (WCAG AAA SAFE) ================= */
-.hero-sky-clear {
-  background: linear-gradient(155deg, #fffdf5 0%, #ffffff 55%) !important;
-}
-html.dark .hero-sky-clear {
-  background: linear-gradient(155deg, #1a1f28 0%, #131b2b 60%) !important;
-}
-.hero-sky-cloudy {
-  background: linear-gradient(155deg, #f4f8fc 0%, #ffffff 58%) !important;
-}
-html.dark .hero-sky-cloudy {
-  background: linear-gradient(155deg, #172133 0%, #131b2b 60%) !important;
-}
-.hero-sky-precip {
-  background: linear-gradient(155deg, #eef6fc 0%, #ffffff 60%) !important;
-}
-html.dark .hero-sky-precip {
-  background: linear-gradient(155deg, #132238 0%, #131b2b 62%) !important;
-}
-.hero-sky-snow {
-  background: linear-gradient(155deg, #f0f9ff 0%, #ffffff 60%) !important;
-}
-html.dark .hero-sky-snow {
-  background: linear-gradient(155deg, #14253a 0%, #131b2b 62%) !important;
-}
-.hero-sky-storm {
-  background: linear-gradient(155deg, #edf2f7 0%, #ffffff 60%) !important;
-}
-html.dark .hero-sky-storm {
-  background: linear-gradient(155deg, #1a2232 0%, #131b2b 62%) !important;
-}
-.hero-sky-night {
-  background: linear-gradient(155deg, #f1f5fb 0%, #ffffff 60%) !important;
-}
-html.dark .hero-sky-night {
-  background: linear-gradient(155deg, #111a2c 0%, #131b2b 62%) !important;
-}
-
 /* ================= ZERO-CLS RSYA & MONETIZATION HUB ================= */
-.rsya-slot {
-  width: 100%;
-  margin: 0;
-}
+.rsya-slot { width: 100%; margin: 0; }
 .rsya-slot:empty,
-.rsya-slot[data-rsya-active="false"] {
-  display: none !important;
-}
+.rsya-slot[data-rsya-active="false"] { display: none !important; }
 .rsya-slot[data-rsya-active="true"] {
   min-height: 96px;
   padding: 0.5rem;
-  border-radius: 12px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   overflow: hidden;
 }
 .monetize-hub {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.875rem;
+  gap: 0.9rem;
 }
 @media (min-width: 900px) {
-  .monetize-hub {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  }
+  .monetize-hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 }
 .monetize-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1rem 1.15rem;
-  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+  padding: 1.1rem 1.25rem;
 }
 .monetize-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 34px;
-  padding: 0.3rem 0.7rem;
-  border-radius: 8px;
+  padding: 0.3rem 0.72rem;
+  border-radius: 9px;
   font-size: 0.78rem;
   font-weight: 600;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   border: 1px solid var(--border-strong);
-  background: var(--bg-subtle);
+  background: var(--glass-tile-bg);
   color: var(--ink-primary);
   cursor: pointer;
-  transition: background-color var(--dur-ui) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui), color var(--dur-ui) var(--ease-ui);
+  transition: background-color var(--dur-ui) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui), color var(--dur-ui) var(--ease-ui), transform var(--dur-ui) var(--ease-ui);
 }
 .monetize-chip:hover {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
+  transform: translateY(-1px);
 }
 .monetize-service-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.48rem 0.65rem;
-  border-radius: 8px;
+  padding: 0.52rem 0.72rem;
+  border-radius: 10px;
   text-decoration: none;
   color: var(--ink-primary);
-  background: var(--bg-subtle);
-  border: 1px solid transparent;
-  transition: border-color var(--dur-ui) var(--ease-ui), background-color var(--dur-ui) var(--ease-ui);
+  background: var(--glass-tile-bg);
+  border: 1px solid var(--glass-tile-border);
+  transition: border-color var(--dur-ui) var(--ease-ui), background-color var(--dur-ui) var(--ease-ui), transform var(--dur-ui) var(--ease-ui);
 }
 .monetize-service-row:hover {
   background: var(--bg-hover);
-  border-color: var(--border-strong);
+  border-color: var(--accent-border);
+  transform: translateX(2px);
 }
 
-/* Offscreen heavy sections performance */
+.pkg-card.is-selected,
+html.light .pkg-card.is-selected,
+html.dark .pkg-card.is-selected {
+  border: 2px solid var(--accent) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 0 0 3px var(--accent-soft),
+    0 14px 32px -12px rgba(0, 102, 179, 0.22) !important;
+}
+
 .cv-auto-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
 }
 
-/* ================= SUBTLE COOKIE BAR (SLIM, NON-INTRUSIVE) ================= */
+/* ================= COOKIE BAR & MOBILE NAV (FROSTED) ================= */
 #cookie-notice {
-  background: var(--bg-surface) !important;
+  background: rgba(255, 255, 255, 0.84) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
   color: var(--ink-secondary) !important;
-  border: 1px solid var(--border-strong) !important;
+  border: 1px solid var(--glass-border) !important;
   box-shadow: var(--shadow-popover) !important;
-  border-radius: 10px !important;
-  backdrop-filter: none !important;
+  border-radius: 12px !important;
+}
+html.dark #cookie-notice {
+  background: rgba(12, 24, 42, 0.82) !important;
 }
 
-/* ================= MOBILE BOTTOM NAVIGATION ================= */
 nav.bottom-nav-grid {
-  background: var(--bg-surface) !important;
-  border-top: 1px solid var(--border) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border-top: 1px solid var(--glass-border) !important;
+  box-shadow: 0 -4px 18px -6px rgba(15, 38, 68, 0.12) !important;
+}
+html.dark nav.bottom-nav-grid {
+  background: rgba(10, 20, 34, 0.78) !important;
 }
 
-/* ================= TABLES & HORIZONTAL SCROLLERS ================= */
+/* ================= TABLES & SCROLLBARS ================= */
 table thead th,
 html.light table thead th,
 html.dark table thead th {
-  background-color: var(--bg-subtle) !important;
+  background-color: var(--glass-tile-bg) !important;
   color: var(--ink-secondary) !important;
   border-color: var(--border) !important;
 }
@@ -914,22 +1258,12 @@ html.dark table thead th {
   border-color: var(--border);
 }
 
-/* Clean restrained scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
 
-/* ================= REDUCED MOTION & FORCED COLORS ================= */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
+/* ================= FORCED COLORS ACCESSIBILITY ================= */
 @media (forced-colors: active) {
   .tab-btn[aria-selected="true"]::after,
   .tab-btn.tab-active::after {

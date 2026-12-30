@@ -45,7 +45,7 @@
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -607,6 +607,7 @@ html.light .glass {
           </div>
         </div>
 
+        <button type="button" data-sky-motion-toggle onclick="if(window.toggleMeteoSkyMotion) toggleMeteoSkyMotion()" class="header-icon-btn header-icon-btn-bordered hidden sm:inline-flex" title="Остановить движение облаков" aria-label="Пауза анимации облаков"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg></button>
         <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="header-icon-btn" title="Переключить тему оформления" aria-label="Переключить тему">
           <svg id="theme-toggle-icon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
         </button>
@@ -654,7 +655,7 @@ html.light .glass {
         <div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
             <span class="font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400 font-mono text-[11px]">Суперкомпьютеры</span>
-            <span>⏱️ 4 мин чтения</span>
+            <span><svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>4 мин чтения</span>
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white leading-snug tracking-tight">
             Почему прогноз на 3 дня точен, а на 10 дней «разваливается»: теория хаоса Эдварда Лоренца
@@ -692,7 +693,7 @@ html.light .glass {
         <div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
             <span class="font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400 font-mono text-[11px]">Климатические аномалии</span>
-            <span>⏱️ 5 мин чтения</span>
+            <span><svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>5 мин чтения</span>
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white leading-snug tracking-tight">
             Таймырская аномалия: как арктический блокинг делает север Сибири теплее Москвы
@@ -731,7 +732,7 @@ html.light .glass {
         <div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
             <span class="font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-mono text-[11px]">Моделирование</span>
-            <span>⏱️ 5 мин чтения</span>
+            <span><svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>5 мин чтения</span>
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white leading-snug tracking-tight">
             Битва суперкомпьютеров: европейская ECMWF против американской GFS — кто точнее в России?
@@ -767,7 +768,7 @@ html.light .glass {
         <div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
             <span class="font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">Физика комфорта</span>
-            <span>⏱️ 4 мин чтения</span>
+            <span><svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>4 мин чтения</span>
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white leading-snug tracking-tight">
             «Ощущается как»: почему уличный термометр врет и как рассчитывается реальный комфорт
@@ -805,7 +806,7 @@ html.light .glass {
         <div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
             <span class="font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 font-mono text-[11px]">Климатология</span>
-            <span>⏱️ 4 мин чтения</span>
+            <span><svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>4 мин чтения</span>
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white leading-snug tracking-tight">
             Смена климатических эпох: почему с 2021 года метеорологи перешли на нормы 1991–2020
@@ -848,7 +849,7 @@ html.light .glass {
         <div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
             <span class="font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400 font-mono text-[11px]">Городской микроклимат</span>
-            <span>⏱️ 3 мин чтения</span>
+            <span><svg class="w-3.5 h-3.5 inline-block mr-1 -mt-0.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>3 мин чтения</span>
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white leading-snug tracking-tight">
             Городской остров тепла: почему в центре Москвы на 5 °C теплее, чем в Подмосковье
@@ -928,7 +929,7 @@ html.light .glass {
     <div class="rsya-slot" data-meteo-rsya="inFeed" aria-label="Рекламный блок"></div>
     <div data-meteo-monetize="subpage"></div>
   </div>
-<footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800/80 py-8 px-4 sm:px-6 glass text-xs text-slate-500 dark:text-slate-400">
+<footer class="site-footer mt-12 py-8 px-4 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-7xl mx-auto space-y-6">
       
       <!-- 3 Columns: Legal Disclaimers, Statutory Licensing Exemption, Emergency Disclaimer -->
@@ -1326,6 +1327,8 @@ document.addEventListener('DOMContentLoaded', syncSubpageThemeButton);
     };
   </script>
 <script src="monetization.js" defer></script>
+
+<script>window.addEventListener("DOMContentLoaded",function(){var h=document.querySelector("main h1");if(h&&!document.getElementById("sub-hero-cloud")&&typeof getMeteoIconSvg==="function"){var d=document.createElement("div");d.id="sub-hero-cloud";d.className="mb-2 flex justify-center sm:justify-start";d.innerHTML=getMeteoIconSvg(1,1,68);h.parentNode.insertBefore(d,h);}});</script>
 </body>
 
 

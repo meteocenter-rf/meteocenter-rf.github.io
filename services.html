@@ -27,7 +27,7 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,7 +35,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Onest', 'Inter', '-apple-system', 'sans-serif'],
+            sans: ['Inter', 'Onest', '-apple-system', 'sans-serif'],
+            display: ['Onest', 'Inter', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           }
         }
@@ -66,6 +67,9 @@
         <a href="models.html" class="site-nav-link hidden md:inline-flex">Модели</a>
         <a href="articles.html" class="site-nav-link hidden lg:inline-flex">Журнал</a>
         <a href="services.html" aria-current="page" class="site-nav-link is-active">Услуги</a>
+        <button type="button" data-sky-motion-toggle onclick="if(window.toggleMeteoSkyMotion) toggleMeteoSkyMotion()" class="header-icon-btn header-icon-btn-bordered ml-1 hidden sm:inline-flex" aria-label="Пауза анимации облаков" title="Остановить движение облаков">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>
+        </button>
         <button type="button" id="theme-btn" class="header-icon-btn header-icon-btn-bordered ml-1" aria-label="Переключить тему" title="Светлая / Тёмная тема">
           <svg id="theme-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
         </button>
@@ -92,9 +96,12 @@
           Помогаю исследователям, отелям, стройкам, агробизнесу и локальным медиа быстро получать чистые таблицы из архива 1890–2026 гг., стильные погодные виджеты, ботов оповещений и рекламные размещения.
         </p>
       </div>
-      <div class="flex flex-wrap gap-2 shrink-0">
-        <a href="#configurator" class="btn-primary">Выбрать пакет</a>
-        <a href="https://t.me/Danila_Vladimirovich_Ru" target="_blank" rel="noopener noreferrer" class="btn-secondary">Написать в Telegram</a>
+      <div class="flex items-center gap-3 shrink-0">
+        <div id="svc-hero-icon" class="hidden sm:flex items-center justify-center shrink-0" aria-hidden="true"></div>
+        <div class="flex flex-wrap gap-2">
+          <a href="#configurator" class="btn-primary">Выбрать пакет</a>
+          <a href="https://t.me/Danila_Vladimirovich_Ru" target="_blank" rel="noopener noreferrer" class="btn-secondary">Написать в Telegram</a>
+        </div>
       </div>
     </section>
 
@@ -229,7 +236,7 @@
 
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+  <footer class="site-footer py-5 px-4 text-center text-xs text-slate-600 dark:text-slate-300">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <span>© 2026 МетеоПортал · Независимый агрегатор открытых данных</span>
       <a href="index.html" class="text-sky-700 dark:text-sky-400 hover:underline font-medium">← Вернуться к погоде</a>
@@ -261,7 +268,7 @@
 
         document.querySelectorAll('.pkg-card').forEach(card => {
           const isSel = card.getAttribute('data-pkg') === activePkg;
-          card.style.borderColor = isSel ? 'var(--accent, #006bb6)' : 'var(--border, #dfe6ee)';
+          card.classList.toggle('is-selected', isSel);
           card.setAttribute('aria-checked', isSel ? 'true' : 'false');
         });
 
@@ -319,6 +326,12 @@
       });
 
       updateOrder();
+      window.addEventListener('DOMContentLoaded', () => {
+        const slot = document.getElementById('svc-hero-icon');
+        if (slot && typeof getMeteoIconSvg === 'function') {
+          slot.innerHTML = getMeteoIconSvg(1, 1, 74);
+        }
+      });
     })();
   </script>
   <script src="monetization.js" defer></script>

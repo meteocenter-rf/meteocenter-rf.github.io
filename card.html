@@ -20,7 +20,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f3f6fa">
   <title>Виджет погоды · МетеоПортал</title>
@@ -44,9 +44,8 @@
     }
     .font-mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'tnum' on; font-variant-numeric: tabular-nums; }
     body {
-      background-color: var(--background);
       color: var(--foreground);
-      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -63,16 +62,16 @@
   <script src="meteo_icons.js"></script>
 </head>
 <body class="p-2 sm:p-4 antialiased min-h-screen">
-  <!-- Top Portal Link Banner (Light + Dark Clean) -->
-  <div class="w-full max-w-4xl mx-auto mb-2.5 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
-    <a id="full-portal-link" href="index.html" target="_blank" class="font-semibold text-[#006bb6] dark:text-sky-400 hover:underline inline-flex items-center gap-1.5">
+  <!-- Top Portal Link Banner (Frosted Glass) -->
+  <div class="w-full max-w-4xl mx-auto mb-2.5 px-3.5 py-2.5 rounded-2xl glass-card flex items-center justify-between gap-2 text-xs">
+    <a id="full-portal-link" href="index.html" target="_blank" class="font-semibold text-[#0066b3] dark:text-sky-400 hover:underline inline-flex items-center gap-1.5">
       <span>МетеоПортал</span>
       <span class="text-[var(--muted-foreground)] font-normal">· полный архив 136 лет, радар и 5 моделей →</span>
     </a>
   </div>
 
 
-  <div class="max-w-4xl mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-5 overflow-hidden transition-all duration-300">
+  <div class="max-w-4xl mx-auto glass-card rounded-2xl p-4 sm:p-5 overflow-hidden transition-all duration-300">
     
     <!-- Top Header Bar: City Selector & Coords -->
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
@@ -112,7 +111,7 @@
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 my-3">
       
       <!-- 1. Fact Temperature -->
-      <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
+      <div class="glass-tile glass-tile-interactive rounded-xl p-3 flex flex-col justify-between">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ФАКТ (2м)</span>
           <span id="temp-icon" class="inline-flex items-center"></span>
@@ -125,7 +124,7 @@
       </div>
 
       <!-- 2. Barometric Pressure -->
-      <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
+      <div class="glass-tile glass-tile-interactive rounded-xl p-3 flex flex-col justify-between">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ДАВЛЕНИЕ</span>
           <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 12l4-4M12 7v1.5"/></svg>
@@ -138,7 +137,7 @@
       </div>
 
       <!-- 3. Wind & Gusts -->
-      <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
+      <div class="glass-tile glass-tile-interactive rounded-xl p-3 flex flex-col justify-between">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ВЕТЕР (10м)</span>
           <span id="wind-compass" class="text-base font-bold text-sky-300">↖ СЗ</span>
@@ -151,7 +150,7 @@
       </div>
 
       <!-- 4. Dew Point & RH% -->
-      <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
+      <div class="glass-tile glass-tile-interactive rounded-xl p-3 flex flex-col justify-between">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ТОЧКА РОСЫ</span>
           <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5C8.5 8.2 6.5 11.4 6.5 14a5.5 5.5 0 0 0 11 0c0-2.6-2-5.8-5.5-10.5Z"/></svg>
@@ -164,7 +163,7 @@
       </div>
 
       <!-- 5. Cloud Base LCL & Freezing Level -->
-      <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
+      <div class="glass-tile glass-tile-interactive rounded-xl p-3 flex flex-col justify-between">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>БАЗА ОБЛАКОВ</span>
           <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 18h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.3 9.2 4 4 0 0 0 6.5 18Z"/></svg>
@@ -177,7 +176,7 @@
       </div>
 
       <!-- 6. 24h Precipitation Sum -->
-      <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition">
+      <div class="glass-tile glass-tile-interactive rounded-xl p-3 flex flex-col justify-between">
         <div class="flex justify-between items-center text-[11px] text-[var(--muted-foreground)]">
           <span>ОСАДКИ (24ч)</span>
           <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 14h11a3.5 3.5 0 0 0 .4-6.98 5 5 0 0 0-9.6-.7A3.5 3.5 0 0 0 6.5 14ZM9 17.5l-.8 2.5M12.5 17.5l-.8 2.5M16 17.5l-.8 2.5"/></svg>
@@ -192,7 +191,7 @@
 
     <!-- Clean Mode Tabs (Zero Emojis, Fits Desktop Without Clipping) -->
     <div class="flex items-center gap-1 overflow-x-auto py-1 mb-3 scrollbar-thin">
-      <button onclick="switchTab('48h')" id="btn-48h" class="tab-btn px-2.5 py-1.5 text-[11.5px] font-semibold rounded-lg bg-[#006bb6] text-white whitespace-nowrap transition">48 ч</button>
+      <button onclick="switchTab('48h')" id="btn-48h" aria-selected="true" class="tab-btn tab-active px-2.5 py-1.5 text-[11.5px] font-semibold rounded-lg whitespace-nowrap transition">48 ч</button>
       <button onclick="switchTab('7d')" id="btn-7d" class="tab-btn px-2.5 py-1.5 text-[11.5px] font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap transition">7 дн</button>
       <button onclick="switchTab('14d')" id="btn-14d" class="tab-btn px-2.5 py-1.5 text-[11.5px] font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap transition">14 дн</button>
       <button onclick="switchTab('30d')" id="btn-30d" class="tab-btn px-2.5 py-1.5 text-[11.5px] font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap transition">30 дн</button>
@@ -205,7 +204,7 @@
     </div>
 
     <!-- Active Mode Content Panels -->
-    <div id="panel-container" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 sm:p-4 min-h-[280px]">
+    <div id="panel-container" class="glass-tile rounded-2xl p-3.5 sm:p-5 min-h-[280px]">
 
       <!-- TAB 1: 48 HOURS DETAILED HOURLY & GRAPH -->
       <div id="tab-48h" class="tab-content space-y-3">
@@ -822,33 +821,11 @@
         const daily = rForecast.daily || {};
         const hourly = rForecast.hourly || {};
 
-        const weatherDescMap = {
-          0: ['Ясно', '☀️'],
-          1: ['Преимущественно ясно', '🌤'],
-          2: ['Переменная облачность', '⛅'],
-          3: ['Пасмурно', '☁️'],
-          45: ['Туман', '🌫'],
-          48: ['Изморозь', '🌫'],
-          51: ['Слабая морось', '🌦'],
-          53: ['Умеренная морось', '🌦'],
-          55: ['Густая морось', '🌧'],
-          61: ['Небольшой дождь', '🌧'],
-          63: ['Умеренный дождь', '🌧'],
-          65: ['Сильный дождь', '🌧'],
-          71: ['Небольшой снегопад', '🌨'],
-          73: ['Умеренный снегопад', '❄️'],
-          75: ['Сильный снегопад', '❄️'],
-          77: ['Снежные зерна', '❄️'],
-          80: ['Кратковременный дождь', '🌦'],
-          81: ['Ливневый дождь', '🌧'],
-          82: ['Сильный ливень', '⛈'],
-          85: ['Ливневый снег', '🌨'],
-          86: ['Сильный снегопад', '❄️'],
-          95: ['Гроза', '⛈'],
-          96: ['Гроза с градом', '⛈']
-        };
-
-        const [wDesc, wIcon] = weatherDescMap[cur.weather_code] || ['Облачно', '⛅'];
+        const wDesc = (typeof getWmoDescription === 'function') ? getWmoDescription(cur.weather_code) : 'Переменная облачность';
+        const wIcon = '';
+        if (typeof window.setMeteoAtmosphere === 'function') {
+          window.setMeteoAtmosphere(cur.weather_code, cur.is_day != null ? cur.is_day : 1);
+        }
         const deg = cur.wind_direction_10m || 0;
         const dirs = ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'];
         const windDirName = `${dirs[Math.round(deg / 45) % 8]} (${deg}°)`;
@@ -978,11 +955,13 @@
     function switchTab(tabId) {
       currentTab = tabId;
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = "tab-btn px-2.5 py-1.5 text-[11.5px] font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap transition";
+        btn.className = "tab-btn px-2.5 py-1.5 text-[11.5px] font-medium rounded-lg whitespace-nowrap transition";
+        btn.setAttribute('aria-selected', 'false');
       });
       const activeBtn = document.getElementById(`btn-${tabId}`);
       if (activeBtn) {
-        activeBtn.className = "tab-btn px-2.5 py-1.5 text-[11.5px] font-semibold rounded-lg bg-[#006bb6] text-white whitespace-nowrap transition";
+        activeBtn.className = "tab-btn tab-active px-2.5 py-1.5 text-[11.5px] font-semibold rounded-lg whitespace-nowrap transition";
+        activeBtn.setAttribute('aria-selected', 'true');
       }
 
       document.querySelectorAll('.tab-content').forEach(p => p.classList.add('hidden'));
@@ -1109,20 +1088,17 @@
           maxVal = Math.round(data.dailyMax[i] * 10) / 10;
           minVal = Math.round(data.dailyMin[i] * 10) / 10;
           prec = Math.round((data.dailyPrec[i] || 0) * 10) / 10;
-          icon = prec > 0 ? (minVal <= 0 ? "❄️" : "🌧") : (maxVal > 15 ? "☀️" : "⛅");
         } else {
           minVal = +(data.temp - 3.5 + (i * 0.2)).toFixed(1);
           maxVal = +(data.temp + 2.0 - (i * 0.1)).toFixed(1);
           prec = 0.0;
-          icon = maxVal > 15 ? "☀️" : (maxVal <= 0 ? "❄️" : "⛅");
         }
-
         const card = document.createElement('div');
-        card.className = "bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between hover:border-sky-500/40 transition";
+        card.className = "glass-tile glass-tile-interactive rounded-xl p-2.5 flex flex-col justify-between";
         card.innerHTML = `
           <div class="flex justify-between items-center text-xs font-semibold">
             <span class="text-[var(--foreground)]">${dName}</span>
-            <span class="inline-flex items-center justify-center">${(typeof getMeteoIconSvg === "function") ? getMeteoIconSvg(prec > 0 ? (minVal <= 0 ? 71 : 61) : (maxVal > 15 ? 0 : (maxVal <= 0 ? 71 : 2)), 1, 26) : icon}</span>
+            <span class="inline-flex items-center justify-center">${(typeof getMeteoIconSvg === "function") ? getMeteoIconSvg(prec > 0 ? (minVal <= 0 ? 71 : 61) : (maxVal > 15 ? 0 : (maxVal <= 0 ? 71 : 2)), 1, 32) : ''}</span>
           </div>
           <div class="my-2">
             <div class="flex justify-between items-baseline font-mono text-xs">
@@ -1155,20 +1131,17 @@
           maxVal = Math.round(data.dailyMax[i] * 10) / 10;
           minVal = Math.round(data.dailyMin[i] * 10) / 10;
           prec = Math.round((data.dailyPrec[i] || 0) * 10) / 10;
-          icon = prec > 0 ? (minVal <= 0 ? "❄️" : "🌧") : (maxVal > 16 ? "☀️" : "⛅");
         } else {
           minVal = +(data.temp - 4.0 + Math.sin(i*0.4)*2).toFixed(1);
           maxVal = +(data.temp + 2.0 + Math.sin(i*0.4)*2).toFixed(1);
           prec = (i % 4 === 1) ? 1.5 : 0.0;
-          icon = prec > 0 ? "🌧" : (maxVal > 16 ? "☀️" : "⛅");
         }
-
         const row = document.createElement('div');
-        row.className = "flex items-center justify-between p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-sky-500/30 transition text-xs font-mono";
+        row.className = "flex items-center justify-between p-2.5 rounded-xl glass-tile glass-tile-interactive text-xs font-mono";
         row.innerHTML = `
           <div class="flex items-center gap-2.5 w-28">
             <span class="text-[var(--muted-foreground)] font-semibold">${dateLabel}</span>
-            <span class="inline-flex items-center justify-center">${(typeof getMeteoIconSvg === "function") ? getMeteoIconSvg(prec > 0 ? (minVal <= 0 ? 71 : 61) : (maxVal > 16 ? 0 : (maxVal <= 0 ? 71 : 2)), 1, 24) : icon}</span>
+            <span class="inline-flex items-center justify-center">${(typeof getMeteoIconSvg === "function") ? getMeteoIconSvg(prec > 0 ? (minVal <= 0 ? 71 : 61) : (maxVal > 16 ? 0 : (maxVal <= 0 ? 71 : 2)), 1, 30) : ''}</span>
           </div>
           <div class="flex items-center gap-2 flex-1 max-w-xs">
             <span class="text-sky-300 w-12 text-right">${minVal > 0 ? '+' : ''}${minVal}°</span>

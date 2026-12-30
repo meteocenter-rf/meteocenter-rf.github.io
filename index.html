@@ -51,7 +51,7 @@
 
   
     <!-- High-Performance Typography: Geist & Geist Mono (Modern Zero-Defect Design) & Inter -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Onest:wght@300;400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@500;600;700;800&display=swap">
 
   <!-- High-Resolution Cyber/Weather Vector Favicon (Valid SVG & physical fallbacks) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='26' cy='26' r='10' fill='%23fbbf24'/%3E%3Cpath d='M24 44h22a9 9 0 0 0 1-17.9A13 13 0 0 0 22 23a10 10 0 0 0 2 21z' fill='%2338bdf8'/%3E%3C/svg%3E">
@@ -177,7 +177,8 @@
           animation: { shimmer: 'shimmer 1.5s infinite linear' },
           keyframes: { shimmer: { '100%': { transform: 'translateX(100%)' } } },
           fontFamily: {
-            sans: ['Onest', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', 'Onest', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Onest', 'Inter', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           },
           colors: {
@@ -747,6 +748,10 @@
           </div>
         </div>
 
+        <button type="button" data-sky-motion-toggle onclick="if(window.toggleMeteoSkyMotion) toggleMeteoSkyMotion()" class="header-icon-btn header-icon-btn-bordered hidden sm:inline-flex" title="Остановить движение облаков" aria-label="Пауза анимации облаков">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>
+        </button>
+
         <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" class="header-icon-btn header-icon-btn-bordered" title="Переключить тему (Светлая / Тёмная)" aria-label="Переключить тему">
           <svg id="theme-toggle-icon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
         </button>
@@ -1011,8 +1016,8 @@
     </div>
   </main>
 
-  <!-- ================= CLEAN STATUTORY FOOTER ================= -->
-  <footer class="mt-8 border-t border-slate-200 dark:border-slate-800 pt-6 pb-24 md:pb-10 px-4 sm:px-6 bg-white dark:bg-slate-900/40 text-xs text-slate-500 dark:text-slate-400">
+  <!-- ================= CLEAN FROSTED FOOTER ================= -->
+  <footer class="site-footer mt-8 pt-6 pb-24 md:pb-10 px-4 sm:px-6 text-xs text-slate-600 dark:text-slate-400">
     <div class="max-w-7xl mx-auto space-y-4">
       <details class="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 px-4 py-3 text-xs text-slate-600 dark:text-slate-400">
         <summary class="cursor-pointer font-medium text-slate-700 dark:text-slate-300">Правовая информация и регламент источников данных (99-ФЗ, 113-ФЗ, 422-ФЗ)</summary>
@@ -6390,7 +6395,7 @@
         }
         synopticIconTd += `
           <td class="px-2 py-1.5 ${borderLeft} text-center select-none ${isNow ? 'bg-sky-50/40 dark:bg-sky-950/30' : ''}" title="${h.desc || ''}">
-            <div class="inline-flex items-center justify-center">${(typeof getMeteoIconSvg === 'function') ? getMeteoIconSvg(hWmoResolved, hIsDayResolved, 26) : (h.icon || '')}</div>
+            <div class="inline-flex items-center justify-center">${(typeof getMeteoIconSvg === 'function') ? getMeteoIconSvg(hWmoResolved, hIsDayResolved, 30) : (h.icon || '')}</div>
           </td>
         `;
 
@@ -6486,18 +6491,16 @@
         const isMixedDay = (day.precip >= 0.1 && day.t_max > 0 && day.t_max <= 2);
         const isRainDay = (day.precip >= 0.1 && day.t_max > 2);
 
-        let cardBg = 'bg-slate-50/40 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-800/70';
+        let cardBg = 'glass-tile glass-tile-interactive';
         if (isToday) {
-          cardBg = 'bg-sky-50/70 dark:bg-sky-950/40 border-sky-300 dark:border-sky-700 shadow-xs ring-1 ring-sky-400/20';
-        } else if (isSnowDay) {
-          cardBg = 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-700/70 hover:bg-slate-100/50 dark:hover:bg-slate-800/70';
+          cardBg = 'glass-tile glass-tile-interactive !border-sky-400/70 dark:!border-sky-400/55 ring-1 ring-sky-400/25 !bg-sky-50/65 dark:!bg-sky-950/45';
         } else if (isWeekend) {
-          cardBg = 'bg-rose-50/25 dark:bg-rose-950/25 border-rose-200/60 dark:border-rose-900/50 hover:bg-rose-50/50 dark:hover:bg-rose-950/40';
+          cardBg = 'glass-tile glass-tile-interactive !border-rose-200/80 dark:!border-rose-500/30 !bg-rose-50/35 dark:!bg-rose-950/25';
         }
 
-        const dayHeaderColor = isToday 
-          ? 'text-sky-700 dark:text-sky-300 font-black' 
-          : (isSnowDay ? 'text-cyan-700 dark:text-cyan-300 font-extrabold' : (isWeekend ? 'text-rose-600 dark:text-rose-400 font-extrabold' : 'text-slate-700 dark:text-slate-200 font-bold'));
+        const dayHeaderColor = isToday
+          ? 'text-sky-700 dark:text-sky-300 font-bold'
+          : (isSnowDay ? 'text-sky-800 dark:text-sky-200 font-bold' : (isWeekend ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-800 dark:text-slate-100 font-semibold'));
 
         const tMin = day.t_min != null ? day.t_min : 0;
         const tMax = day.t_max != null ? day.t_max : 10;
@@ -6508,45 +6511,48 @@
         const widthPct = Math.max(12, Math.min(100 - leftPct, ((tMax - tMin) / globSpan) * 100));
         const barColor = tMax > 15 ? 'bg-amber-500' : (tMax > 0 ? 'bg-sky-500' : 'bg-cyan-400');
 
-        const iconSvg = (typeof getMeteoIconSvg === 'function') 
-          ? getMeteoIconSvg(day.wmo != null ? day.wmo : (day.code != null ? day.code : 2), 1, 34)
-          : (day.icon || '⛅');
+        const dayStripWmo = (typeof resolveWmoCode === 'function')
+          ? resolveWmoCode(day.wmo != null ? day.wmo : day.code, day.desc)
+          : (day.wmo != null ? day.wmo : (day.code != null ? day.code : 2));
+        const iconSvg = (typeof getMeteoIconSvg === 'function')
+          ? getMeteoIconSvg(dayStripWmo, 1, 42)
+          : '';
 
-        let precBadge = `<div class="text-[10px] text-slate-400 dark:text-slate-500 truncate leading-none">сухо</div>`;
+        let precBadge = `<div class="text-[10.5px] text-slate-500 dark:text-slate-400 truncate leading-none">сухо</div>`;
         if (isSnowDay) {
           const snowAmt = (day.snowfall > 0 ? day.snowfall : (day.precip || 0)).toFixed(1);
           precBadge = `
             <div class="inline-flex items-center gap-1 text-[10.5px] font-semibold text-sky-700 dark:text-sky-300 leading-none">
-              <svg class="w-2.5 h-2.5 text-sky-500 shrink-0 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="4.93" y1="19.07" x2="19.07" y2="4.93"/></svg>
+              <svg class="w-2.5 h-2.5 text-sky-500 shrink-0 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="4.93" y1="19.07" x2="19.07" y2="4.93"/></svg>
               <span>${snowAmt} см</span>
             </div>
           `;
         } else if (isMixedDay || isRainDay) {
           precBadge = `
             <div class="inline-flex items-center gap-1 text-[10.5px] font-semibold text-sky-700 dark:text-sky-300 leading-none">
-              <svg class="w-2.5 h-2.5 text-sky-500 shrink-0 inline" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <svg class="w-2.5 h-2.5 text-sky-500 shrink-0 inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
               <span>${Number(day.precip).toFixed(1)} мм</span>
             </div>
           `;
         }
 
         return `
-          <button type="button" onclick="openDayQuickModal(${idx})" title="Подробно по дням: ${day.date_lbl || dayName} (${day.desc || ''})" class="w-[86px] sm:w-[92px] shrink-0 p-2.5 rounded-xl ${cardBg} border text-center flex flex-col justify-between h-[204px] transition-all select-none cursor-pointer hover:border-sky-400/70 dark:hover:border-sky-600">
+          <button type="button" onclick="openDayQuickModal(${idx})" title="Подробно по дням: ${day.date_lbl || dayName} (${day.desc || ''})" class="w-[90px] sm:w-[96px] shrink-0 px-2.5 py-3 rounded-2xl ${cardBg} text-center flex flex-col justify-between min-h-[214px] select-none cursor-pointer">
             <div>
               <div class="text-xs ${dayHeaderColor} tracking-tight">${dayName}</div>
-              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">${day.date_lbl || ''}</div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">${day.date_lbl || ''}</div>
             </div>
-            <div class="my-1 flex items-center justify-center h-9" title="${day.desc || ''}">
+            <div class="my-1.5 flex items-center justify-center min-h-[44px]" title="${day.desc || ''}">
               ${iconSvg}
             </div>
-            <div class="space-y-1">
+            <div class="space-y-1.5">
               <div class="font-mono font-bold text-[15px] weather-num text-slate-900 dark:text-slate-100 leading-none">${maxStr}</div>
-              <div class="font-mono text-xs weather-num text-slate-500 dark:text-slate-400 leading-none">${minStr}</div>
-              <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full overflow-hidden my-1">
+              <div class="font-mono text-xs weather-num text-slate-500 dark:text-slate-300 leading-none">${minStr}</div>
+              <div class="w-full bg-slate-300/50 dark:bg-white/15 h-1 rounded-full overflow-hidden my-1">
                 <div class="${barColor} h-full rounded-full" style="width: ${widthPct}%; margin-left: ${leftPct}%;"></div>
               </div>
-              <div class="h-4 flex items-center justify-center">${precBadge}</div>
-              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${day.wind || 3} м/с</div>
+              <div class="min-h-[16px] flex items-center justify-center">${precBadge}</div>
+              <div class="text-[10.5px] font-mono text-slate-600 dark:text-slate-300">${day.wind || 3} м/с</div>
             </div>
           </button>
         `;
@@ -6571,8 +6577,11 @@
         ? resolveWmoCode(c.wmo, c.condition)
         : (c.wmo != null ? Number(c.wmo) : 2);
       const heroIsDay = (c.is_day === 0 || c.is_day === false) ? 0 : 1;
+      if (typeof window.setMeteoAtmosphere === 'function') {
+        window.setMeteoAtmosphere(heroWmo, heroIsDay);
+      }
       const heroIconSvg = (typeof getMeteoIconSvg === 'function')
-        ? getMeteoIconSvg(heroWmo, heroIsDay, 72)
+        ? getMeteoIconSvg(heroWmo, heroIsDay, 84)
         : '';
       let heroSkyClass = 'hero-sky-cloudy';
       if (heroWmo >= 95) heroSkyClass = 'hero-sky-storm';
@@ -6601,75 +6610,87 @@
       card.innerHTML = `
         <!-- ================= HUMAN-FIRST EDITORIAL WEATHER HUB: NOW + 16-DAY STRIP ================= -->
         <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-          <!-- LEFT: CLEAN CURRENT WEATHER CARD -->
-          <div id="weather-hero-card" class="w-full lg:w-[362px] shrink-0 glass-card ${heroSkyClass} rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
-            <div>
+          <!-- LEFT: LIQUID FROSTED GLASS HERO CARD -->
+          <div id="weather-hero-card" class="w-full lg:w-[374px] shrink-0 glass-card ${heroSkyClass} rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3.5">
               <!-- City Header + Favorite + Quiet Source Line -->
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
-                    <h1 class="text-2xl sm:text-[26px] font-bold text-slate-900 dark:text-white tracking-tight leading-tight truncate">${pureCity}</h1>
-                    <button type="button" onclick="toggleFavoriteCity('${escapeHtml(pureCity)}')" title="Добавить город в избранное" class="p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition leading-none shrink-0" aria-label="В избранное">
+                    <h1 class="text-2xl sm:text-[27px] font-bold text-slate-900 dark:text-white tracking-tight leading-tight truncate">${pureCity}</h1>
+                    <button type="button" onclick="toggleFavoriteCity('${escapeHtml(pureCity)}')" title="Добавить город в избранное" class="p-1 rounded-md hover:bg-white/50 dark:hover:bg-white/10 transition leading-none shrink-0" aria-label="В избранное">
                       <span id="fav-star-icon" class="${isFavNow ? 'text-amber-500 font-bold' : 'text-slate-400 hover:text-amber-500'} text-base">${isFavNow ? '★' : '☆'}</span>
                     </button>
                   </div>
-                  <div class="flex items-center gap-1.5 text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                  <div class="flex items-center gap-1.5 text-[11.5px] text-slate-600 dark:text-slate-300 mt-0.5 truncate">
                     <span class="w-1.5 h-1.5 rounded-full shrink-0 ${c.data_source_type === 'METAR_FACT' ? 'bg-emerald-500' : 'bg-sky-500'}"></span>
                     <span id="station-badge-text" class="truncate">${c.data_source_type === 'METAR_FACT' ? `Факт METAR (${c.metar_icao || 'ICAO'}, ${c.metar_time || 'онлайн'})` : getCleanStationDisplay(c.station_name, d.city)}</span>
                   </div>
                 </div>
-                <div class="shrink-0 -mt-1 -mr-1 select-none" title="${c.condition || ''}">${heroIconSvg}</div>
+                <div class="shrink-0 -mt-2 -mr-2 select-none" title="${c.condition || ''}">${heroIconSvg}</div>
               </div>
 
               <!-- Primary Temperature & Condition -->
-              <div class="mt-3 flex items-end justify-between gap-3">
+              <div class="flex items-end justify-between gap-3">
                 <div>
                   <div class="flex items-baseline">
-                    <span id="current-temp" class="text-5xl font-bold weather-num text-slate-900 dark:text-white tracking-tight leading-none">${tSign}</span>
-                    <span class="text-2xl font-medium text-slate-400 dark:text-slate-500 ml-0.5 select-none">°C</span>
+                    <span id="current-temp" class="hero-temp-display weather-num text-slate-900 dark:text-white">${tSign}</span>
+                    <span class="text-2xl font-medium text-slate-500 dark:text-slate-400 ml-1 select-none">°C</span>
                   </div>
-                  <div class="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-1.5">${c.condition || 'Пасмурно'}</div>
+                  <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1.5">${c.condition || 'Пасмурно'}</div>
                 </div>
-                <div class="text-right text-xs text-slate-500 dark:text-slate-400 space-y-0.5 pb-0.5">
-                  <div>Ощущается <strong class="text-slate-900 dark:text-slate-100 font-semibold weather-num">${appSign}°</strong></div>
-                  <div class="weather-num">Ночью <strong class="text-slate-700 dark:text-slate-200">${minSign}°</strong> · Днём <strong class="text-slate-700 dark:text-slate-200">${maxSign}°</strong></div>
+                <div class="text-right text-xs text-slate-600 dark:text-slate-300 space-y-1 pb-0.5">
+                  <div>Ощущается <strong class="text-slate-900 dark:text-white font-semibold weather-num">${appSign}°</strong></div>
+                  <div class="weather-num">Ночью <strong class="text-slate-800 dark:text-slate-100">${minSign}°</strong> · Днём <strong class="text-slate-800 dark:text-slate-100">${maxSign}°</strong></div>
                 </div>
               </div>
 
-              <!-- Quiet Climate Norm Row -->
-              <div class="mt-3 text-[11.5px] text-slate-600 dark:text-slate-300 bg-white/75 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
-                <span>Норма (${normMonthName.toLowerCase()}): <strong class="weather-num text-slate-800 dark:text-slate-100">${normMonthVal}</strong></span>
-                <span class="font-medium weather-num ${anomDiff > 0 ? 'text-amber-700 dark:text-amber-300' : (anomDiff < 0 ? 'text-sky-700 dark:text-sky-300' : 'text-slate-600 dark:text-slate-300')}">${anomText.replace('В пределах климатической нормы ВМО', 'В норме')}</span>
-              </div>
-
-              <!-- Practical Daily Advice Line -->
-              <div class="mt-2 text-[11.5px] text-slate-700 dark:text-slate-300 flex items-center gap-1.5 px-1">
-                <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1"/></svg>
-                <span class="leading-snug">${weatherTip}</span>
+              <!-- Quiet Frosted Climate Norm & Practical Advice -->
+              <div class="space-y-2">
+                <div class="text-[11.5px] text-slate-700 dark:text-slate-200 glass-pill rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                  <span>Норма (${normMonthName.toLowerCase()}): <strong class="weather-num text-slate-900 dark:text-white">${normMonthVal}</strong></span>
+                  <span class="font-semibold weather-num ${anomDiff > 0 ? 'text-amber-700 dark:text-amber-300' : (anomDiff < 0 ? 'text-sky-700 dark:text-sky-300' : 'text-slate-600 dark:text-slate-300')}">${anomText.replace('В пределах климатической нормы ВМО', 'В норме')}</span>
+                </div>
+                <div class="text-[11.5px] text-slate-700 dark:text-slate-200 glass-pill rounded-xl px-3 py-1.5 flex items-center gap-2">
+                  <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1"/></svg>
+                  <span class="leading-snug">${weatherTip}</span>
+                </div>
               </div>
             </div>
 
-            <!-- Key Figures 2x2 with Hairline Dividers (Zero Nested Pill Boxes) -->
-            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 mt-3.5 pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs">
-              <div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Ветер</div>
-                <div class="font-semibold weather-num text-slate-900 dark:text-slate-100 text-[13px] mt-0.5">${w} м/с <span class="font-normal text-slate-500 dark:text-slate-400">${c.wind_dir_name || ''}</span></div>
-                <div class="text-[10.5px] text-slate-400 dark:text-slate-500">порывы до ${c.wind_gusts || Math.round((c.wind_speed || 3) * 1.4)} м/с</div>
+            <!-- Structured 2x2 Frosted Glass Metric Tiles -->
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="glass-tile rounded-xl p-3 space-y-0.5">
+                <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+                  <span>Ветер</span>
+                </div>
+                <div class="font-bold weather-num text-slate-900 dark:text-white text-[14px]">${w} м/с <span class="font-medium text-xs text-slate-500 dark:text-slate-400">${c.wind_dir_name || ''}</span></div>
+                <div class="text-[10.5px] text-slate-500 dark:text-slate-400">порывы до ${c.wind_gusts || Math.round((c.wind_speed || 3) * 1.4)} м/с</div>
               </div>
-              <div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Давление</div>
-                <div class="font-semibold weather-num text-slate-900 dark:text-slate-100 text-[13px] mt-0.5">${pr}</div>
-                <div class="text-[10.5px] text-slate-400 dark:text-slate-500">${c.pressure_hpa ? c.pressure_hpa + ' гПа' : 'в норме'}</div>
+              <div class="glass-tile rounded-xl p-3 space-y-0.5">
+                <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 12l4-4M12 7v1.5"/></svg>
+                  <span>Давление</span>
+                </div>
+                <div class="font-bold weather-num text-slate-900 dark:text-white text-[14px]">${pr}</div>
+                <div class="text-[10.5px] text-slate-500 dark:text-slate-400">${c.pressure_hpa ? c.pressure_hpa + ' гПа' : 'в норме'}</div>
               </div>
-              <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80">
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Влажность</div>
-                <div class="font-semibold weather-num text-slate-900 dark:text-slate-100 text-[13px] mt-0.5">${hum}</div>
-                <div class="text-[10.5px] text-slate-400 dark:text-slate-500">точка росы ${dp}°</div>
+              <div class="glass-tile rounded-xl p-3 space-y-0.5">
+                <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5C8.5 8.2 6.5 11.4 6.5 14a5.5 5.5 0 0 0 11 0c0-2.6-2-5.8-5.5-10.5Z"/></svg>
+                  <span>Влажность</span>
+                </div>
+                <div class="font-bold weather-num text-slate-900 dark:text-white text-[14px]">${hum}</div>
+                <div class="text-[10.5px] text-slate-500 dark:text-slate-400">точка росы ${dp}°</div>
               </div>
-              <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80">
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Снег и осадки</div>
-                <div class="font-semibold weather-num text-slate-900 dark:text-slate-100 text-[13px] mt-0.5">${((c.snow_depth_cm != null && c.snow_depth_cm > 0) ? snDepth : `${p24} мм`)}</div>
-                <div class="text-[10.5px] text-slate-400 dark:text-slate-500">${((c.snow_depth_cm != null && c.snow_depth_cm > 0) ? `снег сегодня: ${snToday}` : 'снежный покров: 0 см')}</div>
+              <div class="glass-tile rounded-xl p-3 space-y-0.5">
+                <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
+                  <span>Снег и осадки</span>
+                </div>
+                <div class="font-bold weather-num text-slate-900 dark:text-white text-[14px]">${((c.snow_depth_cm != null && c.snow_depth_cm > 0) ? snDepth : `${p24} мм`)}</div>
+                <div class="text-[10.5px] text-slate-500 dark:text-slate-400">${((c.snow_depth_cm != null && c.snow_depth_cm > 0) ? `снег сегодня: ${snToday}` : 'снежный покров: 0 см')}</div>
               </div>
             </div>
           </div>
@@ -6732,7 +6753,7 @@
           </div>
 
           <!-- View 1: Synoptic Table -->
-          <div id="hourly-view-table" class="${isHourlyTable ? '' : 'hidden'} overflow-x-auto scrollbar-thin rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+          <div id="hourly-view-table" class="${isHourlyTable ? '' : 'hidden'} overflow-x-auto scrollbar-thin rounded-xl border border-white/60 dark:border-white/10 bg-white/45 dark:bg-slate-950/35">
             <table class="w-full text-center border-collapse text-xs select-none">
               <thead>
                 <tr class="bg-slate-50 dark:bg-slate-800/80 text-[11px] font-mono text-slate-700 dark:text-slate-300">
@@ -12651,7 +12672,7 @@
             }
             const isToday = (idx === 0);
             const dayWmo = (typeof resolveWmoCode === 'function') ? resolveWmoCode(day.wmo, day.desc) : (day.wmo != null ? day.wmo : 2);
-            const iconSvg = (typeof getMeteoIconSvg === 'function') ? getMeteoIconSvg(dayWmo, 1, 36) : (day.icon || '');
+            const iconSvg = (typeof getMeteoIconSvg === 'function') ? getMeteoIconSvg(dayWmo, 1, 40) : '';
 
             return `
               <div onclick="openDayQuickModal(${idx})" class="py-2.5 px-2 sm:px-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex items-center justify-between gap-2 sm:gap-3 text-sm cursor-pointer">
